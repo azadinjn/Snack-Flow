@@ -1,13 +1,12 @@
-
+import snackConfig from "./config/snack.config";
 
 function App() {
-  
-
   return (
-    <>
-     <h1 className="text-3xl font-bold text-center text-blue-500" >Welcome to SnackFlow</h1>
-    </>
-  )
+    <main>
+      <h1>{snackConfig.identity.name}</h1>
+      <p>{snackConfig.identity.description}</p>
+    </main>
+  );
 }
 
-export default App
+export default App;
