@@ -1,4 +1,3 @@
-
 const snackConfig = {
   // Basic business information
   identity: {
@@ -52,20 +51,24 @@ const snackConfig = {
   layout: {
     preset: "modern",
 
-    sections: [
-      "hero",
-      "categories",
-      "featured-products",
-      "about",
-      "contact",
-    ],
-
     hero: {
-      variant: "split",
+      variant: "full-image",
     },
 
     products: {
       variant: "grid",
+    },
+
+    sections: {
+      order: ["hero", "categories", "featuredProducts", "about", "contact"],
+
+      visibility: {
+        hero: true,
+        categories: true,
+        featuredProducts: true,
+        about: true,
+        contact: true,
+      },
     },
   },
 
