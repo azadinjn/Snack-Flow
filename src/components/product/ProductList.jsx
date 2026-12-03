@@ -1,6 +1,14 @@
+
+import { useLanguage } from "../../localization/LanguageContext";
+
 function ProductList({ products }) {
+  const { t, direction } = useLanguage();
+
   return (
-    <div className="flex flex-col gap-4">
+    <div
+      dir={direction}
+      className="flex flex-col gap-4"
+    >
       {products.map((product) => (
         <article
           key={product.id}
@@ -24,7 +32,7 @@ function ProductList({ products }) {
             </div>
 
             <p className="shrink-0 font-bold text-amber-600">
-              {product.price} DH
+              {product.price} {t("common.currency")}
             </p>
           </div>
         </article>

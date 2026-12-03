@@ -1,22 +1,29 @@
+
+import { useLanguage } from "../../../localization/LanguageContext";
+
 function SplitHero() {
+  const { t, direction } = useLanguage();
+
   return (
-    <section className="grid min-h-[500px] items-center gap-10 bg-[#FAF8F4] px-8 py-16 md:grid-cols-2">
+    <section
+      dir={direction}
+      className="grid min-h-[500px] items-center gap-10 bg-[#FAF8F4] px-8 py-16 md:grid-cols-2"
+    >
       <div>
         <span className="font-semibold text-amber-600">
-          Fresh Food, Made with Love
+          {t("home.heroBadge")} 
         </span>
 
         <h1 className="mt-4 text-4xl font-bold text-zinc-900 md:text-6xl">
-          Taste the Difference.
+          {t("home.heroTitle")}
         </h1>
 
         <p className="mt-6 max-w-lg text-zinc-600">
-          Discover our delicious food, prepared with fresh
-          ingredients and passion.
+          {t("home.heroDescription")}
         </p>
 
         <button className="mt-8 rounded-xl bg-amber-500 px-6 py-3 font-semibold text-white">
-          Explore Menu
+          {t("home.heroButton")}
         </button>
       </div>
 

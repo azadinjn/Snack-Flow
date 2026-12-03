@@ -1,8 +1,16 @@
+
+import { useLanguage } from "../../localization/LanguageContext";
+
 function Categories() {
+  const { t, direction } = useLanguage();
+
   return (
-    <section className="px-8 py-16">
+    <section
+      dir={direction}
+      className="px-8 py-16"
+    >
       <h2 className="text-3xl font-bold">
-        Explore Our Categories
+        {t("common.categoriesTitle")}
       </h2>
     </section>
   );

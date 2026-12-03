@@ -22,7 +22,7 @@ const snackConfig = {
 
   // Languages and direction
   localization: {
-    defaultLanguage: "fr",
+    defaultLanguage: "ar",
     availableLanguages: ["fr", "ar"],
   },
 
@@ -52,7 +52,7 @@ const snackConfig = {
     preset: "modern",
 
     hero: {
-      variant: "full-image",
+      variant: "centered",
     },
 
     products: {

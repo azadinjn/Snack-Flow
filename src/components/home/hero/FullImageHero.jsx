@@ -1,6 +1,12 @@
+
+import { useLanguage } from "../../../localization/LanguageContext";
+
 function FullImageHero() {
+  const { t, direction } = useLanguage();
+
   return (
     <section
+      dir={direction}
       className="relative flex min-h-[550px] items-center justify-center bg-cover bg-center px-8 text-center"
       style={{
         backgroundImage:
@@ -11,16 +17,15 @@ function FullImageHero() {
 
       <div className="relative z-10 max-w-3xl text-white">
         <h1 className="text-4xl font-bold md:text-6xl">
-          Taste the Difference.
+          {t("home.heroTitle")}
         </h1>
 
         <p className="mt-6 text-white/80">
-          Discover our delicious food, prepared with fresh
-          ingredients and passion.
+          {t("home.heroDescription")}
         </p>
 
         <button className="mt-8 rounded-xl bg-amber-500 px-6 py-3 font-semibold">
-          Explore Menu
+          {t("home.heroButton")}
         </button>
       </div>
     </section>

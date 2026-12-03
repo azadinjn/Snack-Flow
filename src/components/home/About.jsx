@@ -1,12 +1,21 @@
+
+import { useLanguage } from "../../localization/LanguageContext";
+
 function About() {
+  const { t, direction } = useLanguage();
+
   return (
-    <section className="bg-white px-8 py-16">
+    <section
+      dir={direction}
+      className="bg-white px-8 py-16"
+    >
       <div className="mx-auto max-w-6xl">
-        <h2 className="text-3xl font-bold">About Us</h2>
+        <h2 className="text-3xl font-bold">
+          {t("common.aboutTitle")}
+        </h2>
 
         <p className="mt-4 max-w-2xl text-zinc-600">
-          We prepare delicious food using fresh ingredients
-          and serve every meal with passion.
+          {t("common.aboutDescription")}
         </p>
       </div>
     </section>
