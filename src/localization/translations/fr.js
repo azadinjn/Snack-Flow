@@ -9,12 +9,24 @@ const fr = {
     addToCart: "Ajouter au panier",
     viewMenu: "Voir le menu",
     loading: "Chargement...",
+    contactDescription: "Contactez-nous pour plus d'informations.",
+    aboutTitle: "À propos de nous",
+    aboutDescription:"Nous préparons de délicieux plats avec des ingrédients frais et servons chaque repas avec passion.",
+    categoriesTitle: "Découvrez nos catégories",
+    featuredProductsTitle: "Nos produits populaires",
+    currency: "DH",
   },
 
   home: {
     title: "Bienvenue chez nous",
     subtitle: "Découvrez nos délicieux plats préparés avec passion.",
     featured: "Nos produits populaires",
+
+    heroBadge: "Des produits frais, préparés avec amour",
+    heroTitle: "Goûtez la différence. ",
+    heroDescription:
+      "Découvrez nos délicieux plats préparés avec des ingrédients frais et passion.",
+    heroButton: "Découvrir le menu",
   },
 
   cart: {

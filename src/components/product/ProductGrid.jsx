@@ -1,6 +1,14 @@
+
+import { useLanguage } from "../../localization/LanguageContext";
+
 function ProductGrid({ products }) {
+  const { t, direction } = useLanguage();
+
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div
+      dir={direction}
+      className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+    >
       {products.map((product) => (
         <article
           key={product.id}
@@ -22,7 +30,7 @@ function ProductGrid({ products }) {
             </p>
 
             <p className="mt-4 font-bold text-amber-600">
-              {product.price} DH
+              {product.price} {t("common.currency")}
             </p>
           </div>
         </article>

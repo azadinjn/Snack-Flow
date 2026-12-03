@@ -9,12 +9,22 @@ const ar = {
     addToCart: "أضف إلى السلة",
     viewMenu: "اكتشف القائمة",
     loading: "جاري التحميل...",
+    contactDescription: "تواصلوا معنا للمزيد من المعلومات.",
+    aboutTitle: "من نحن",
+    aboutDescription:"نحضر أطباقاً لذيذة باستعمال مكونات طازجة ونقدم كل وجبة بكل شغف.",
+    categoriesTitle: "اكتشف أصنافنا",
+    featuredProductsTitle: "منتجاتنا الأكثر شعبية",
+    currency: "درهم",
   },
 
   home: {
     title: "مرحبا بكم عندنا",
     subtitle: "اكتشفوا أشهى المأكولات المحضرة بكل حب.",
     featured: "أطباقنا المميزة",
+    heroBadge: "مكونات طازجة، محضرة بكل حب",
+    heroTitle: "تذوق الفرق.",
+    heroDescription: "اكتشف أطباقنا اللذيذة المحضرة بمكونات طازجة وشغف كبير.",
+    heroButton: "اكتشف القائمة",
   },
 
   cart: {
