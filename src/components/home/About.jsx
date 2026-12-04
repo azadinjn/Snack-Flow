@@ -6,6 +6,7 @@ function About() {
 
   return (
     <section
+      id="about"
       dir={direction}
       className="bg-white px-8 py-16"
     >

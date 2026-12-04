@@ -6,6 +6,7 @@ function Contact() {
 
   return (
     <section
+      id="contact"
       dir={direction}
       className="bg-[#FAF8F4] px-8 py-16"
     >

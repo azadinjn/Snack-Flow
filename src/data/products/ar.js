@@ -1,0 +1,29 @@
+
+const products = [
+  {
+    id: 1,
+    name: "برغر كلاسيكي",
+    description: "لحم بقري طري، خس طازج وجبن.",
+    price: 45,
+    image:
+      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",
+  },
+  {
+    id: 2,
+    name: "برغر الدجاج",
+    description: "دجاج مقرمش مع خضروات طازجة.",
+    price: 40,
+    image:
+      "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600",
+  },
+  {
+    id: 3,
+    name: "بطاطس مقلية",
+    description: "بطاطس ذهبية ومقرمشة.",
+    price: 20,
+    image:
+      "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600",
+  },
+];
+
+export default products;

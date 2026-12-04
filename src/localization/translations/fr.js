@@ -15,6 +15,7 @@ const fr = {
     categoriesTitle: "Découvrez nos catégories",
     featuredProductsTitle: "Nos produits populaires",
     currency: "DH",
+    close: "Fermer",
   },
 
   home: {

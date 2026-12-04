@@ -1,14 +1,10 @@
-
 import HomepageRenderer from "./components/home/HomepageRenderer";
-import LanguageSwitcher from "./components/common/LanguageSwitcher";
+import Navbar from "./components/layout/Navbar";
 
 function App() {
   return (
     <main>
-      <div className="flex justify-end p-4">
-        <LanguageSwitcher />
-      </div>
-
+      <Navbar />
       <HomepageRenderer />
     </main>
   );
