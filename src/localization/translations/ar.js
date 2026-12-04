@@ -15,6 +15,7 @@ const ar = {
     categoriesTitle: "اكتشف أصنافنا",
     featuredProductsTitle: "منتجاتنا الأكثر شعبية",
     currency: "درهم",
+    close: "إغلاق",
   },
 
   home: {

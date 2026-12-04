@@ -6,6 +6,7 @@ function CenteredHero() {
 
   return (
     <section
+      id="home"
       dir={direction}
       className="flex min-h-[500px] flex-col items-center justify-center bg-[#FAF8F4] px-8 py-16 text-center"
     >

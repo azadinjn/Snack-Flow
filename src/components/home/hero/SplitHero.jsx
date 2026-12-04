@@ -6,6 +6,7 @@ function SplitHero() {
 
   return (
     <section
+      id="home"
       dir={direction}
       className="grid min-h-[500px] items-center gap-10 bg-[#FAF8F4] px-8 py-16 md:grid-cols-2"
     >

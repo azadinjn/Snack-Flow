@@ -1,6 +1,8 @@
 
 import snackConfig from "../../config/snack.config";
-import products from "../../data/products";
+
+import frenchProducts from "../../data/products/fr";
+import arabicProducts from "../../data/products/ar";
 
 import { getProductVariant } from "../../utils/layout";
 import { useLanguage } from "../../localization/LanguageContext";
@@ -10,10 +12,15 @@ import ProductList from "../product/ProductList";
 
 function FeaturedProducts() {
   const variant = getProductVariant(snackConfig.layout);
-  const { t, direction } = useLanguage();
+  const { t, direction, language } = useLanguage();
+
+  const products = language === "ar"
+    ? arabicProducts
+    : frenchProducts;
 
   return (
     <section
+      id="featured-products"
       dir={direction}
       className="bg-[#FAF8F4] px-8 py-16"
     >

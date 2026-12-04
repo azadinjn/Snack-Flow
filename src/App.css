@@ -10,3 +10,6 @@ body {
   background: #faf8f4;
   color: #242424;
 }
+html {
+  scroll-behavior: smooth;
+}

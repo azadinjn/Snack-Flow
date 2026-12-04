@@ -52,7 +52,7 @@ const snackConfig = {
     preset: "modern",
 
     hero: {
-      variant: "centered",
+      variant: "full-image",
     },
 
     products: {

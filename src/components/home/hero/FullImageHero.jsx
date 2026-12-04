@@ -6,6 +6,7 @@ function FullImageHero() {
 
   return (
     <section
+      id="home"
       dir={direction}
       className="relative flex min-h-[550px] items-center justify-center bg-cover bg-center px-8 text-center"
       style={{
