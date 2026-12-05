@@ -2,38 +2,56 @@
 import presets from "./presets";
 
 export function applyTheme(snackConfig) {
-  // 1. Get the selected preset
+  // 1. Get selected preset
   const presetName = snackConfig.layout.preset;
-
-  // 2. Get preset settings (fallback to modern)
   const preset = presets[presetName] || presets.modern;
 
-  // 3. Get custom branding settings
+  // 2. Get custom branding
   const branding = snackConfig.branding;
 
-  // 4. Merge preset colors with custom colors
+  // 3. Merge preset colors with custom colors
   const colors = {
     ...preset.colors,
     ...branding.colors,
   };
 
-  // 5. Apply CSS variables
+  // 4. Get root element
   const root = document.documentElement;
 
+  // 5. Apply colors
   Object.entries(colors).forEach(([key, value]) => {
-    root.style.setProperty(`--color-${key}`, value);
+    if (value) {
+      root.style.setProperty(`--color-${key}`, value);
+    }
   });
 
-  // 6. Apply font family
+  // 6. Apply typography
+  const typography = preset.typography;
+
   root.style.setProperty(
     "--font-family",
-    branding.font || preset.typography.fontFamily
+    branding.font || typography.fontFamily
+  );
+
+  root.style.setProperty(
+    "--font-heading",
+    typography.headingFontFamily || typography.fontFamily
+  );
+
+  root.style.setProperty(
+    "--font-accent",
+    typography.accentFontFamily || typography.fontFamily
+  );
+
+  root.style.setProperty(
+    "--font-logo",
+    typography.logoFontFamily || typography.fontFamily
   );
 
   // 7. Apply border radius
   root.style.setProperty("--radius-card", preset.radius.card);
   root.style.setProperty("--radius-button", preset.radius.button);
 
-  // 8. Apply card shadow
+  // 8. Apply shadows
   root.style.setProperty("--shadow-card", preset.shadows.card);
 }

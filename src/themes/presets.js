@@ -4,29 +4,34 @@ const presets = {
     name: "Modern Premium",
 
     colors: {
-      primary: "#F59E0B",
-      secondary: "#18181B",
-      background: "#FAF8F4",
+      primary: "#D2562D",
+      secondary: "#A84524",
+      background: "#F4F3F0",
       surface: "#FFFFFF",
-      text: "#242424",
-      muted: "#71717A",
-      border: "#E4E4E7",
+      text: "#291A12",
+      muted: "#746B58",
+      border: "#E9E7E2",
     },
 
     typography: {
-      fontFamily: "Inter, sans-serif",
+      fontFamily: "Plus Jakarta Sans, sans-serif",
+      headingFontFamily: "Playfair Display, serif",
+      accentFontFamily: "Pacifico, cursive",
+      logoFontFamily: "Fredoka, sans-serif",
     },
 
     radius: {
-      card: "16px",
-      button: "12px",
+      card: "20px",
+      button: "999px",
     },
 
     shadows: {
-      card: "0 4px 20px rgba(0, 0, 0, 0.06)",
+      card: "0 8px 30px rgba(41, 26, 18, 0.08)",
     },
   },
-// ------------------------------------------------------------------
+
+  // --------------------------------------------------
+
   bold: {
     name: "Bold & Creative",
 
@@ -53,7 +58,8 @@ const presets = {
       card: "0 6px 20px rgba(249, 115, 22, 0.12)",
     },
   },
-// ------------------------------------------------------------------
+
+  // --------------------------------------------------
 
   minimal: {
     name: "Minimal Modern",
@@ -63,7 +69,7 @@ const presets = {
       secondary: "#52525B",
       background: "#FFFFFF",
       surface: "#FAFAFA",
-      text: "#1b1b18",
+      text: "#1B1B18",
       muted: "#71717A",
       border: "#E4E4E7",
     },

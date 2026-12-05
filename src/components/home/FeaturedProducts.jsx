@@ -18,7 +18,7 @@ function FeaturedProducts() {
 
   return (
     <section
-      id="featured-products"
+      id="menu"
       dir={direction}
       className="bg-[#FAF8F4] px-8 py-16"
     >

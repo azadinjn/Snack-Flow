@@ -1,25 +1,44 @@
 
 @import "tailwindcss";
 
+/* ========================================
+   SnackFlow - Default Design System
+======================================== */
+
 :root {
-  --color-primary: #f59e0b;
-  --color-secondary: #18181b;
-  --color-background: #faf8f4;
-  --color-surface: #ffffff;
-  --color-text: #242424;
-  --color-muted: #71717a;
-  --color-border: #e4e4e7;
+  /* Colors */
+  --color-primary: #D2562D;
+  --color-secondary: #A84524;
+  --color-background: #F4F3F0;
+  --color-surface: #FFFFFF;
+  --color-text: #291A12;
+  --color-muted: #746B58;
+  --color-border: #E9E7E2;
 
-  --font-family: "Inter", sans-serif;
+  /* Typography */
+  --font-family: "Plus Jakarta Sans", sans-serif;
+  --font-heading: "Playfair Display", serif;
+  --font-accent: "Pacifico", cursive;
+  --font-logo: "Fredoka", sans-serif;
 
-  --radius-card: 16px;
-  --radius-button: 12px;
+  /* Border Radius */
+  --radius-card: 20px;
+  --radius-button: 999px;
 
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+  /* Shadows */
+  --shadow-card: 0 8px 30px rgba(41, 26, 18, 0.08);
 }
+
+/* ========================================
+   Global Reset
+======================================== */
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -27,8 +46,26 @@ body {
   font-family: var(--font-family);
   background: var(--color-background);
   color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
 }
 
-html {
-  scroll-behavior: smooth;
+/* ========================================
+   Typography
+======================================== */
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-family);
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }

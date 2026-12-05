@@ -16,6 +16,8 @@ const ar = {
     featuredProductsTitle: "منتجاتنا الأكثر شعبية",
     currency: "درهم",
     close: "إغلاق",
+    categories: "الأصناف",
+    orderNow: "اطلب الآن",
   },
 
   home: {
