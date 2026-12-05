@@ -16,6 +16,8 @@ const fr = {
     featuredProductsTitle: "Nos produits populaires",
     currency: "DH",
     close: "Fermer",
+    categories: "Catégories",
+    orderNow: "Commander",
   },
 
   home: {

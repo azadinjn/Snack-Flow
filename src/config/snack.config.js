@@ -8,11 +8,11 @@ const snackConfig = {
 
   // Visual identity
   branding: {
-    logo: "/images/logo.png",
+    // logo: "/images/logo.png",
 
     colors: {},
 
-    font: "Inter",
+    font: "Plus Jakarta Sans, sans-serif",
   },
 
   // Languages and direction
@@ -48,7 +48,7 @@ const snackConfig = {
     preset: "modern",
 
     hero: {
-      variant: "full-image",
+      variant: "split",
     },
 
     categories: {

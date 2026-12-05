@@ -27,7 +27,7 @@ function Categories() {
 
   return (
     <section
-      id="menu"
+      id="categories"
       dir={direction}
       className="px-8 py-16"
     >
