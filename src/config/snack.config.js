@@ -10,12 +10,7 @@ const snackConfig = {
   branding: {
     logo: "/images/logo.png",
 
-    colors: {
-      primary: "#F59E0B",
-      secondary: "#18181B",
-      background: "#FAF8F4",
-      text: "#242424",
-    },
+    colors: {},
 
     font: "Inter",
   },
