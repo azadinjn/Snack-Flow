@@ -23,10 +23,10 @@ const snackConfig = {
 
   // Contact information
   contact: {
-    phone: "",
+    phone: "212100000000",
     whatsapp: "212600000000",
-    email: "",
-    address: "",
+    email: "contact@snackflow.com",
+    address: "123 Main Street, City, Country",
   },
 
   // Ordering options
@@ -43,6 +43,7 @@ const snackConfig = {
   },
 
   // Website layout customization
+
   layout: {
     preset: "modern",
 
@@ -50,8 +51,20 @@ const snackConfig = {
       variant: "full-image",
     },
 
+    categories: {
+      variant: "horizontal",
+    },
+
     products: {
-      variant: "grid",
+      variant: "showcase",
+    },
+
+    about: {
+      variant: "centered",
+    },
+
+    contact: {
+      variant: "centered",
     },
 
     sections: {

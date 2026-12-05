@@ -1,4 +1,3 @@
-
 import snackConfig from "../../config/snack.config";
 
 import frenchProducts from "../../data/products/fr";
@@ -9,14 +8,13 @@ import { useLanguage } from "../../localization/LanguageContext";
 
 import ProductGrid from "../product/ProductGrid";
 import ProductList from "../product/ProductList";
+import ProductShowcase from "../product/ProductShowcase";
 
 function FeaturedProducts() {
   const variant = getProductVariant(snackConfig.layout);
   const { t, direction, language } = useLanguage();
 
-  const products = language === "ar"
-    ? arabicProducts
-    : frenchProducts;
+  const products = language === "ar" ? arabicProducts : frenchProducts;
 
   return (
     <section
@@ -29,11 +27,11 @@ function FeaturedProducts() {
           {t("common.featuredProductsTitle")}
         </h2>
 
-        {variant === "grid" ? (
-          <ProductGrid products={products} />
-        ) : (
-          <ProductList products={products} />
-        )}
+        {variant === "grid" && <ProductGrid products={products} />}
+
+        {variant === "list" && <ProductList products={products} />}
+
+        {variant === "showcase" && <ProductShowcase products={products} />}
       </div>
     </section>
   );
