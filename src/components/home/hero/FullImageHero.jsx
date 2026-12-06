@@ -1,11 +1,43 @@
 
+import { useRef } from "react";
 import { useLanguage } from "../../../localization/LanguageContext";
+import { gsap, useGSAP } from "../../../animations/gsap";
 
 function FullImageHero() {
   const { t, direction } = useLanguage();
 
+  const heroRef = useRef(null);
+
+  useGSAP(
+    () => {
+      // Respect users who prefer reduced motion
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
+      // Background image animation
+      gsap.from(".hero-image", {
+        opacity: 0,
+        scale: 1.08,
+        duration: 1.5,
+        ease: "power2.out",
+      });
+
+      // Content entrance animation
+      gsap.from(".hero-animate", {
+        y: 35,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.2,
+        ease: "bounce.out",
+      });
+    },
+    { scope: heroRef }
+  );
+
   return (
     <section
+      ref={heroRef}
       id="home"
       dir={direction}
       className="bg-[var(--color-background)] px-4 py-6 sm:px-8 sm:py-8"
@@ -16,7 +48,7 @@ function FullImageHero() {
         <img
           src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1800&auto=format&fit=crop&q=90"
           alt={t("home.heroDescription")}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="hero-image absolute inset-0 h-full w-full object-cover"
         />
 
         {/* Image Overlay */}
@@ -26,7 +58,7 @@ function FullImageHero() {
         <div className="relative z-10 mx-auto max-w-4xl text-center">
 
           {/* Eyebrow */}
-          <div className="flex items-center justify-center gap-3">
+          <div className="hero-animate flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-[#D2562D]" />
 
             <span className="font-[var(--font-accent)] text-lg text-[#F2B49A]">
@@ -37,7 +69,7 @@ function FullImageHero() {
           </div>
 
           {/* Heading */}
-          <h1 className="mt-8 font-[var(--font-heading)] text-5xl font-bold leading-[1.15] tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[88px]">
+          <h1 className="hero-animate mt-8 font-[var(--font-heading)] text-5xl font-bold leading-[1.15] tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[88px]">
             {t("home.heroTitleStart")}{" "}
             <span className="font-semibold italic text-[#F2A184]">
               {t("home.heroTitleHighlight")}
@@ -46,13 +78,12 @@ function FullImageHero() {
           </h1>
 
           {/* Description */}
-          <p className="mx-auto mt-7 max-w-xl text-base leading-8 text-white/80 sm:text-lg sm:leading-9">
+          <p className="hero-animate mx-auto mt-7 max-w-xl text-base leading-8 text-white/80 sm:text-lg sm:leading-9">
             {t("home.heroDescription")}
           </p>
 
           {/* Actions */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-
+          <div className="hero-animate mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
               href="#menu"
               className="group inline-flex items-center gap-3 rounded-full bg-[var(--color-primary)] px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-secondary)]"
@@ -70,12 +101,11 @@ function FullImageHero() {
             >
               {t("home.heroSecondaryButton")}
             </a>
-
           </div>
         </div>
 
         {/* Bottom Decoration */}
-        <div className="absolute bottom-7 start-8 hidden items-center gap-3 text-xs font-medium tracking-widest text-white/70 sm:flex">
+        <div className="hero-animate absolute bottom-7 start-8 hidden items-center gap-3 text-xs font-medium tracking-widest text-white/70 sm:flex">
           <span className="h-px w-8 bg-[#F2A184]" />
           <span>FRESH FOOD · GOOD MOOD</span>
         </div>

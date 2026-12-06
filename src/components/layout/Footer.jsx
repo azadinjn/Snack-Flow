@@ -1,11 +1,17 @@
+
+import { useRef } from "react";
+
 import { useLanguage } from "../../localization/LanguageContext";
 import snackConfig from "../../config/snack.config";
 
-import { Phone, ArrowUp } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { FaInstagram, FaFacebookF, FaWhatsapp } from "react-icons/fa";
 
+import { gsap, useGSAP } from "../../animations/gsap";
+
 function Footer() {
-  const { t, direction } = useLanguage();
+  const { t, direction, language } = useLanguage();
+  const footerRef = useRef(null);
 
   const { identity, branding, contact } = snackConfig;
 
@@ -31,16 +37,53 @@ function Footer() {
     },
   ].filter((item) => item.url);
 
+  useGSAP(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    gsap.from(".footer-column", {
+      y: 35,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.18,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: footerRef.current,
+        start: "top 90%",
+        once: true,
+      },
+    });
+
+    gsap.from(".footer-bottom", {
+      y: 20,
+      opacity: 0,
+      duration: 0.7,
+      delay: 0.3,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: footerRef.current,
+        start: "top 90%",
+        once: true,
+      },
+    });
+  }, {
+    scope: footerRef,
+    dependencies: [language, direction],
+    revertOnUpdate: true,
+  });
+
   return (
     <footer
+      ref={footerRef}
       dir={direction}
       className="bg-[#291A12] px-5 pt-16 text-white sm:px-8 lg:pt-20"
     >
       <div className="mx-auto max-w-[1440px]">
+
         {/* Main Footer */}
         <div className="grid gap-12 border-b border-white/10 pb-14 md:grid-cols-2 lg:grid-cols-3">
+
           {/* Brand */}
-          <div>
+          <div className="footer-column">
             <a href="#home" className="inline-flex items-center">
               {branding.logo ? (
                 <img
@@ -73,7 +116,7 @@ function Footer() {
                       aria-label={social.name}
                       className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/75 transition-all duration-300 hover:border-[#D2562D] hover:bg-[#D2562D] hover:text-white"
                     >
-                      <Icon size={18} strokeWidth={1.8} />
+                      <Icon size={18} />
                     </a>
                   );
                 })}
@@ -82,7 +125,7 @@ function Footer() {
           </div>
 
           {/* Navigation */}
-          <div>
+          <div className="footer-column">
             <h3 className="font-[var(--font-heading)] text-xl font-bold">
               {t("footer.quickLinks")}
             </h3>
@@ -102,7 +145,7 @@ function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="footer-column">
             <h3 className="font-[var(--font-heading)] text-xl font-bold">
               {t("common.contact")}
             </h3>
@@ -132,20 +175,21 @@ function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col items-center justify-between gap-5 py-7 text-center sm:flex-row sm:text-start">
+        <div className="footer-bottom flex flex-col items-center justify-between gap-5 py-7 text-center sm:flex-row sm:text-start">
           <p className="text-xs text-white/50">
             © {currentYear} {identity.name}. {t("footer.rightsReserved")}
           </p>
-
-          <a
-            href="#home"
-            aria-label={t("footer.backToTop")}
-            className="fixed bottom-5 right-5 z-50 flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-secondary)]"
-          >
-            <ArrowUp size={18} />
-          </a>
         </div>
       </div>
+
+      {/* Back To Top */}
+      <a
+        href="#home"
+        aria-label={t("footer.backToTop")}
+        className="fixed bottom-5 right-5 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-secondary)]"
+      >
+        <ArrowUp size={18} />
+      </a>
     </footer>
   );
 }
