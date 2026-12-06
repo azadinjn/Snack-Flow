@@ -14,46 +14,62 @@ function Categories() {
     language === "ar" ? arabicCategories : frenchCategories;
 
   const variant = getCategoriesVariant(snackConfig.layout);
-
-  const containerClass =
-    variant === "horizontal"
-      ? "flex gap-6 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      : "grid grid-cols-2 gap-6 md:grid-cols-4";
-
-  const cardClass =
-    variant === "horizontal"
-      ? "min-w-48 flex-1 overflow-hidden rounded-[var(--radius-card)] bg-[var(--color-surface)] shadow-[var(--shadow-card)] transition hover:-translate-y-1"
-      : "overflow-hidden rounded-[var(--radius-card)] bg-[var(--color-surface)] shadow-[var(--shadow-card)] transition hover:-translate-y-1";
+  const isHorizontal = variant === "horizontal";
 
   return (
     <section
       id="categories"
       dir={direction}
-      className="px-8 py-16"
+      className="bg-[var(--color-background)] px-5 py-20 sm:px-8 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl">
-        <h2 className="mb-8 text-3xl font-bold">
-          {t("common.categoriesTitle")}
-        </h2>
+      <div className="mx-auto max-w-[1440px]">
 
-        <div className={containerClass}>
+        {/* Section Heading */}
+        <div className="mb-10 flex items-center justify-center gap-6">
+          <div className="text-center">
+            <span className="font-[var(--font-accent)] text-lg text-[var(--color-primary)]">
+              {t("common.categoriesTitle")}
+            </span>
+
+            <h2 className="mt-2 font-[var(--font-heading)] text-3xl font-bold text-[var(--color-text)] sm:text-4xl">
+              {t("home.categoriesHeading")}
+            </h2>
+          </div>
+        </div>
+
+        {/* Categories Track */}
+        <div
+          className={
+            isHorizontal
+              ? "flex gap-5 overflow-x-auto pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              : "grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4"
+          }
+        >
           {categories.map((category) => (
-            <div
+            <article
               key={category.id}
-              className={cardClass}
+              className={
+                isHorizontal
+                  ? "group relative h-[250px] min-w-[210px] flex-1 overflow-hidden rounded-[24px] sm:h-[290px] sm:min-w-[240px]"
+                  : "group relative h-[220px] overflow-hidden rounded-[24px] sm:h-[270px]"
+              }
             >
               <img
                 src={category.image}
                 alt={category.name}
-                className="h-40 w-full object-cover"
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
 
-              <h3 className="p-4 text-center font-semibold">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#291A12]/80 via-[#291A12]/10 to-transparent" />
+
+              <h3 className="absolute inset-x-0 bottom-0 p-5 font-[var(--font-heading)] text-xl font-bold text-white sm:text-2xl">
                 {category.name}
               </h3>
-            </div>
+            </article>
           ))}
         </div>
+
       </div>
     </section>
   );

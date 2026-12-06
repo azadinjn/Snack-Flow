@@ -11,13 +11,18 @@ const fr = {
     loading: "Chargement...",
     contactDescription: "Contactez-nous pour plus d'informations.",
     aboutTitle: "À propos de nous",
-    aboutDescription:"Nous préparons de délicieux plats avec des ingrédients frais et servons chaque repas avec passion.",
+    aboutDescription:
+      "Nous préparons de délicieux plats avec des ingrédients frais et servons chaque repas avec passion.",
     categoriesTitle: "Découvrez nos catégories",
     featuredProductsTitle: "Nos produits populaires",
     currency: "DH",
     close: "Fermer",
     categories: "Catégories",
     orderNow: "Commander",
+    address: "Adresse",
+    email: "Email",
+    phone: "Téléphone",
+    
   },
 
   home: {
@@ -26,10 +31,18 @@ const fr = {
     featured: "Nos produits populaires",
 
     heroBadge: "Des produits frais, préparés avec amour",
-    heroTitle: "Goûtez la différence. ",
+    heroTitleStart: "Goûtez",
+    heroTitleHighlight: "la différence",
+    heroTitleEnd: ".",
     heroDescription:
       "Découvrez nos délicieux plats préparés avec des ingrédients frais et passion.",
-    heroButton: "Découvrir le menu",
+    heroPrimaryButton: "Commander maintenant",
+    heroSecondaryButton: "Voir le menu",
+    categoriesHeading: "Explorez nos catégories",
+    featuredHeading: "Nos produits les plus populaires",
+    featuredProductLabel: "Produit en vedette",
+    aboutHeading: "Une passion pour le goût et la qualité",
+    contactHeading: "Nous sommes là pour vous",
   },
 
   cart: {
@@ -49,6 +62,12 @@ const fr = {
     notes: "Notes supplémentaires",
     confirm: "Commander via WhatsApp",
   },
+
+  footer: {
+  quickLinks: "Liens rapides",
+  rightsReserved: "Tous droits réservés.",
+  backToTop: "Retour en haut",
+},
 };
 
 export default fr;

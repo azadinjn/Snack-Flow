@@ -8,26 +8,78 @@ function FullImageHero() {
     <section
       id="home"
       dir={direction}
-      className="relative flex min-h-[550px] items-center justify-center bg-cover bg-center px-8 text-center"
-      style={{
-        backgroundImage:
-          "url(https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400)",
-      }}
+      className="bg-[var(--color-background)] px-4 py-6 sm:px-8 sm:py-8"
     >
-      <div className="absolute inset-0 bg-black/60" />
+      <div className="relative mx-auto flex min-h-[580px] max-w-[1440px] items-center justify-center overflow-hidden rounded-[32px] bg-[#291A12] px-6 py-20 sm:min-h-[680px] sm:rounded-[48px] sm:px-12">
 
-      <div className="relative z-10 max-w-3xl text-white">
-        <h1 className="text-4xl font-bold md:text-6xl">
-          {t("home.heroTitle")}
-        </h1>
+        {/* Background Image */}
+        <img
+          src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1800&auto=format&fit=crop&q=90"
+          alt={t("home.heroDescription")}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
 
-        <p className="mt-6 text-white/80">
-          {t("home.heroDescription")}
-        </p>
+        {/* Image Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#291A12]/45 via-[#291A12]/40 to-[#291A12]/75" />
 
-        <button className="mt-8 rounded-xl bg-amber-500 px-6 py-3 font-semibold">
-          {t("home.heroButton")}
-        </button>
+        {/* Content */}
+        <div className="relative z-10 mx-auto max-w-4xl text-center">
+
+          {/* Eyebrow */}
+          <div className="flex items-center justify-center gap-3">
+            <span className="h-px w-8 bg-[#D2562D]" />
+
+            <span className="font-[var(--font-accent)] text-lg text-[#F2B49A]">
+              {t("home.heroBadge")}
+            </span>
+
+            <span className="h-px w-8 bg-[#D2562D]" />
+          </div>
+
+          {/* Heading */}
+          <h1 className="mt-8 font-[var(--font-heading)] text-5xl font-bold leading-[1.15] tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[88px]">
+            {t("home.heroTitleStart")}{" "}
+            <span className="font-semibold italic text-[#F2A184]">
+              {t("home.heroTitleHighlight")}
+            </span>
+            {t("home.heroTitleEnd")}
+          </h1>
+
+          {/* Description */}
+          <p className="mx-auto mt-7 max-w-xl text-base leading-8 text-white/80 sm:text-lg sm:leading-9">
+            {t("home.heroDescription")}
+          </p>
+
+          {/* Actions */}
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+
+            <a
+              href="#menu"
+              className="group inline-flex items-center gap-3 rounded-full bg-[var(--color-primary)] px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-secondary)]"
+            >
+              {t("home.heroPrimaryButton")}
+
+              <span className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
+                →
+              </span>
+            </a>
+
+            <a
+              href="#categories"
+              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-[#291A12]"
+            >
+              {t("home.heroSecondaryButton")}
+            </a>
+
+          </div>
+        </div>
+
+        {/* Bottom Decoration */}
+        <div className="absolute bottom-7 start-8 hidden items-center gap-3 text-xs font-medium tracking-widest text-white/70 sm:flex">
+          <span className="h-px w-8 bg-[#F2A184]" />
+          <span>FRESH FOOD · GOOD MOOD</span>
+        </div>
+
       </div>
     </section>
   );
