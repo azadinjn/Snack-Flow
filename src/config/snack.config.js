@@ -27,6 +27,9 @@ const snackConfig = {
     whatsapp: "212600000000",
     email: "contact@snackflow.com",
     address: "123 Main Street, City, Country",
+
+    instagram: "https://www.instagram.com/your_account/",
+    facebook: "https://www.facebook.com/your_page/",
   },
 
   // Ordering options
@@ -45,26 +48,26 @@ const snackConfig = {
   // Website layout customization
 
   layout: {
-    preset: "modern",
+    preset: "modern", // Options: "modern", "bold", "minimal"
 
     hero: {
-      variant: "split",
+      variant: "full-image",// Options: "full-image", "split", "centered"
     },
 
     categories: {
-      variant: "horizontal",
+      variant: "grid",// Options: "grid", "horizontal"
     },
 
     products: {
-      variant: "showcase",
+      variant: "showcase",// Options: "showcase", "list", "grid"
     },
 
     about: {
-      variant: "centered",
+      variant: "centered",// Options: "centered", "split"
     },
 
     contact: {
-      variant: "centered",
+      variant: "split",// Options: "split", "centered"
     },
 
     sections: {

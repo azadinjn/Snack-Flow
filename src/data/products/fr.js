@@ -24,6 +24,22 @@ const products = [
     image:
       "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600",
   },
+  {
+    id: 4,
+    name: "Frites",
+    description: "Frites dorées et croustillantes.",
+    price: 20,
+    image:
+      "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600",
+  },
+  {
+    id: 5,
+    name: "Frites",
+    description: "Frites dorées et croustillantes.",
+    price: 20,
+    image:
+      "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600",
+  },
 ];
 
 export default products;

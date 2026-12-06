@@ -8,7 +8,7 @@ const categories = [
   {
     id: 2,
     name: "Sandwichs",
-    image: "https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=600",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=80",
   },
   {
     id: 3,

@@ -3,12 +3,12 @@ const categories = [
   {
     id: 1,
     name: "البرغر",
-    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",
+    image: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600",
   },
   {
     id: 2,
     name: "السندويتشات",
-    image: "https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=600",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=80",
   },
   {
     id: 3,
