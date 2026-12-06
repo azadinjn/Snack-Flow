@@ -1,10 +1,17 @@
+
+import { useRef } from "react";
+
 import { useLanguage } from "../../localization/LanguageContext";
 import { Phone, MessageCircle, Mail, MapPin } from "lucide-react";
+
 import snackConfig from "../../config/snack.config";
 import { getContactVariant } from "../../utils/layout";
 
+import { gsap, useGSAP } from "../../animations/gsap";
+
 function Contact() {
-  const { t, direction } = useLanguage();
+  const { t, direction, language } = useLanguage();
+  const contactRef = useRef(null);
 
   const variant = getContactVariant(snackConfig.layout);
   const { phone, whatsapp, email, address } = snackConfig.contact;
@@ -36,8 +43,44 @@ function Contact() {
     },
   ].filter((item) => item.value);
 
+  useGSAP(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    gsap.from(".contact-content", {
+      y: 35,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.15,
+      ease: "bounce.out",
+      scrollTrigger: {
+        trigger: contactRef.current,
+        start: "top 80%",
+        once: true,
+      },
+    });
+
+    gsap.from(".contact-card", {
+      y: 45,
+      opacity: 0,
+      scale: 0.96,
+      duration: 0.7,
+      stagger: 0.15,
+      ease: "back.out",
+      scrollTrigger: {
+        trigger: contactRef.current,
+        start: "top 75%",
+        once: true,
+      },
+    });
+  }, {
+    scope: contactRef,
+    dependencies: [language, direction, variant],
+    revertOnUpdate: true,
+  });
+
   return (
     <section
+      ref={contactRef}
       id="contact"
       dir={direction}
       className="bg-[var(--color-background)] px-5 py-20 sm:px-8 lg:py-24"
@@ -52,15 +95,15 @@ function Contact() {
         >
           {/* Heading */}
           <div>
-            <span className="font-[var(--font-accent)] text-lg text-[var(--color-primary)]">
+            <span className="contact-content inline-block font-[var(--font-accent)] text-lg text-[var(--color-primary)]">
               {t("common.contact")}
             </span>
 
-            <h2 className="mt-3 font-[var(--font-heading)] text-3xl font-bold leading-tight text-[var(--color-text)] sm:text-4xl lg:text-5xl">
+            <h2 className="contact-content mt-3 font-[var(--font-heading)] text-3xl font-bold leading-tight text-[var(--color-text)] sm:text-4xl lg:text-5xl">
               {t("home.contactHeading")}
             </h2>
 
-            <p className="mt-6 max-w-xl text-base leading-8 text-[var(--color-muted)]">
+            <p className="contact-content mt-6 max-w-xl text-base leading-8 text-[var(--color-muted)]">
               {t("common.contactDescription")}
             </p>
           </div>
@@ -76,7 +119,7 @@ function Contact() {
             {contactItems.map((item) => (
               <article
                 key={item.label}
-                className="rounded-[24px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] transition-transform duration-300 hover:-translate-y-1"
+                className="contact-card rounded-[24px] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-lg"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-background)] text-[var(--color-primary)]">
                   <item.icon size={21} strokeWidth={1.8} />

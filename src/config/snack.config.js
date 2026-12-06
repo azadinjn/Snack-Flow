@@ -51,11 +51,11 @@ const snackConfig = {
     preset: "modern", // Options: "modern", "bold", "minimal"
 
     hero: {
-      variant: "full-image",// Options: "full-image", "split", "centered"
+      variant: "split",// Options: "full-image", "split", "centered"
     },
 
     categories: {
-      variant: "grid",// Options: "grid", "horizontal"
+      variant: "horizontal",// Options: "grid", "horizontal"
     },
 
     products: {
@@ -63,7 +63,7 @@ const snackConfig = {
     },
 
     about: {
-      variant: "centered",// Options: "centered", "split"
+      variant: "split",// Options: "centered", "split"
     },
 
     contact: {

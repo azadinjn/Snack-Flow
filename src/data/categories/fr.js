@@ -20,6 +20,26 @@ const categories = [
     name: "Boissons",
     image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600",
   },
+  {
+    id: 5,
+    name: "Boissons",
+    image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600",
+  },
+  {
+    id: 6,
+    name: "Boissons",
+    image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600",
+  },
+  {
+    id: 7,
+    name: "Boissons",
+    image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600",
+  },
+  {
+    id: 8,
+    name: "Boissons",
+    image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600",
+  },
 ];
 
 export default categories;
