@@ -43,6 +43,7 @@ const fr = {
     featuredProductLabel: "Produit en vedette",
     aboutHeading: "Une passion pour le goût et la qualité",
     contactHeading: "Nous sommes là pour vous",
+    viewAllProducts: "Voir tout le menu",
   },
 
   cart: {
