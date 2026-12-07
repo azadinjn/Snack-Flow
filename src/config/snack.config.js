@@ -59,7 +59,7 @@ const snackConfig = {
     },
 
     products: {
-      variant: "grid",// Options: "showcase", "list", "grid"
+      variant: "showcase",// Options: "showcase", "list", "grid"
     },
 
     about: {

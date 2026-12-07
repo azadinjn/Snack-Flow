@@ -22,6 +22,7 @@ const ar = {
     address: "العنوان",
     email: "البريد الإلكتروني",
     phone: "رقم الهاتف",
+    viewDetails: "عرض التفاصيل",
   },
 
   home: {

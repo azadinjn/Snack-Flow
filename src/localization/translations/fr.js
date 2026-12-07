@@ -22,6 +22,7 @@ const fr = {
     address: "Adresse",
     email: "Email",
     phone: "Téléphone",
+    viewDetails: "Voir les détails",
     
   },
 

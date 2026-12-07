@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 import { useLanguage } from "../../localization/LanguageContext";
 
 function ProductShowcase({ products }) {
@@ -11,20 +11,20 @@ function ProductShowcase({ products }) {
 
   return (
     <div dir={direction} className="space-y-7">
-
       {/* Main Featured Product */}
       <article className="product-card group grid overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)] md:grid-cols-2">
-
         {/* Featured Image */}
         <div className="relative h-56 overflow-hidden sm:h-72 md:h-full md:min-h-[320px]">
-          <img
-            src={featuredProduct.image}
-            alt={featuredProduct.name}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-
+          <Link to={`/menu/${featuredProduct.id}`}>
+            <img
+              src={featuredProduct.image}
+              alt={featuredProduct.name}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          
           <div className="absolute inset-0 bg-gradient-to-t from-[#291A12]/30 to-transparent" />
+          </Link>
         </div>
 
         {/* Featured Information */}
@@ -32,11 +32,11 @@ function ProductShowcase({ products }) {
           <span className="font-[var(--font-accent)] text-base text-[var(--color-primary)]">
             {t("home.featuredProductLabel")}
           </span>
-
-          <h3 className="mt-3 font-[var(--font-heading)] text-2xl font-bold leading-tight text-[var(--color-text)] sm:text-3xl">
-            {featuredProduct.name}
-          </h3>
-
+          <Link to={`/menu/${featuredProduct.id}`}>
+            <h3 className="mt-3 font-[var(--font-heading)] text-2xl font-bold leading-tight text-[var(--color-text)] sm:text-3xl">
+              {featuredProduct.name}
+            </h3>
+          </Link>
           <p className="mt-3 line-clamp-3 max-w-lg text-sm leading-7 text-[var(--color-muted)]">
             {featuredProduct.description}
           </p>
@@ -50,7 +50,9 @@ function ProductShowcase({ products }) {
               type="button"
               className="rounded-full bg-[var(--color-primary)] px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[var(--color-secondary)]"
             >
-              {t("common.addToCart")}
+              <Link to={`/menu/${featuredProduct.id}`}>
+                {t("common.viewDetails")}
+              </Link>
             </button>
           </div>
         </div>
@@ -65,18 +67,22 @@ function ProductShowcase({ products }) {
               className="product-card group overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)] transition-shadow duration-300 hover:shadow-lg"
             >
               <div className="overflow-hidden">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  loading="lazy"
-                  className="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-44"
-                />
+                <Link to={`/menu/${product.id}`}>
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    loading="lazy"
+                    className="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-44"
+                  />
+                </Link>
               </div>
 
               <div className="p-4">
-                <h3 className="line-clamp-1 font-[var(--font-heading)] text-lg font-bold text-[var(--color-text)]">
-                  {product.name}
-                </h3>
+                <Link to={`/menu/${product.id}`}>
+                  <h3 className="line-clamp-1 font-[var(--font-heading)] text-lg font-bold text-[var(--color-text)]">
+                    {product.name}
+                  </h3>
+                </Link>
 
                 <p className="mt-1.5 line-clamp-2 min-h-10 text-sm leading-5 text-[var(--color-muted)]">
                   {product.description}
@@ -91,7 +97,9 @@ function ProductShowcase({ products }) {
                     type="button"
                     className="rounded-full bg-[var(--color-primary)] px-4 py-2 text-xs font-semibold text-white transition-colors duration-300 hover:bg-[var(--color-secondary)] sm:text-sm"
                   >
-                    {t("common.addToCart")}
+                    <Link to={`/menu/${product.id}`}>
+                      {t("common.viewDetails")}
+                    </Link>
                   </button>
                 </div>
               </div>
