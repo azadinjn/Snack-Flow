@@ -40,6 +40,7 @@ const ar = {
     featuredProductLabel: "طبق مميز",
     aboutHeading: "شغفنا هو الطعم والجودة",
     contactHeading: "نحن هنا من أجلكم",
+    viewAllProducts: "اكتشف القائمة كاملة",
   },
 
   cart: {

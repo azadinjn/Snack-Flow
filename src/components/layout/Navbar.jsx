@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { Link } from "react-router-dom";
 
 import { useLanguage } from "../../localization/LanguageContext";
 import LanguageSwitcher from "../common/LanguageSwitcher";
@@ -13,11 +14,11 @@ function Navbar() {
   const navbarRef = useRef(null);
 
   const links = [
-    { label: t("common.home"), href: "/" },
-    { label: t("common.menu"), href: "#menu" },
-    { label: t("common.categories"), href: "#categories" },
-    { label: t("common.about"), href: "#about" },
-    { label: t("common.contact"), href: "#contact" },
+    { label: t("common.home"), href: "/", type: "page" },
+    { label: t("common.menu"), href: "/menu", type: "page" },
+    { label: t("common.categories"), href: "/#categories", type: "section" },
+    { label: t("common.about"), href: "/#about", type: "section" },
+    { label: t("common.contact"), href: "/#contact", type: "section" },
   ];
 
   const closeMenu = () => setIsMenuOpen(false);
@@ -66,7 +67,7 @@ function Navbar() {
     >
       <nav className="relative mx-auto flex max-w-[1440px] items-center justify-between px-5 py-2 md:px-10 lg:px-14">
         {/* Logo */}
-        <a href="/" onClick={closeMenu} data-navbar-logo className="shrink-0">
+        <Link to="/" onClick={closeMenu} data-navbar-logo className="shrink-0">
           {snackConfig.branding.logo ? (
             <img
               src={snackConfig.branding.logo}
@@ -78,20 +79,29 @@ function Navbar() {
               {snackConfig.identity.name}
             </span>
           )}
-        </a>
+        </Link>
 
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-7 lg:flex xl:gap-9">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              data-navbar-link
-              className="text-sm font-medium text-[#746B58] transition-colors duration-200 hover:text-[var(--color-primary)]"
-            >
-              {link.label}
-            </a>
-          ))}
+          {links.map((link) =>
+            link.type === "page" ? (
+              <Link
+                key={link.href}
+                to={link.href}
+                className="text-sm font-medium text-[#746B58] transition-colors duration-200 hover:text-[var(--color-primary)]"
+              >
+                {link.label}
+              </Link>
+            ) : (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-sm font-medium text-[#746B58] transition-colors duration-200 hover:text-[var(--color-primary)]"
+              >
+                {link.label}
+              </a>
+            ),
+          )}
         </div>
 
         {/* Actions */}
@@ -100,12 +110,12 @@ function Navbar() {
           <LanguageSwitcher />
 
           {/* Order Button */}
-          <a
-            href="#menu"
+          <Link
+            to="/menu"
             className="hidden rounded-full bg-[var(--color-primary)] px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--color-secondary)] hover:shadow-md sm:inline-flex"
           >
             {t("common.orderNow")}
-          </a>
+          </Link>
 
           {/* Mobile Menu Button */}
           <button
@@ -124,24 +134,35 @@ function Navbar() {
         {/* Mobile Navigation */}
         {isMenuOpen && (
           <div className="absolute inset-x-0 top-full flex flex-col gap-1 border-t border-[#E9E7E2] bg-[#F4F3F0] px-5 py-5 shadow-lg lg:hidden">
-            {links.map((link) => (
+            {links.map((link) =>
+            link.type === "page" ? (
+              <Link
+                key={link.href}
+                to={link.href}
+                onClick={closeMenu}
+                 className="rounded-xl px-4 py-3 text-sm font-medium text-[#746B58] transition-colors hover:bg-white hover:text-[var(--color-primary)]"
+              >
+                {link.label}
+              </Link>
+            ) : (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={closeMenu}
-                className="rounded-xl px-4 py-3 text-sm font-medium text-[#746B58] transition-colors hover:bg-white hover:text-[var(--color-primary)]"
+                 className="rounded-xl px-4 py-3 text-sm font-medium text-[#746B58] transition-colors hover:bg-white hover:text-[var(--color-primary)]"
               >
                 {link.label}
               </a>
-            ))}
+            ),
+          )}
 
-            <a
-              href="#menu"
+            <Link
+              to="/menu"
               onClick={closeMenu}
               className="mt-2 rounded-full bg-[var(--color-primary)] px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[var(--color-secondary)]"
             >
               {t("common.orderNow")}
-            </a>
+            </Link>
           </div>
         )}
       </nav>
