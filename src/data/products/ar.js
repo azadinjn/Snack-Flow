@@ -132,7 +132,7 @@ const products = [
     price: 32,
     image: "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=600",
     categoryId: 3,
-    featured: false,
+    featured: true,
   },
   {
     id: 16,
@@ -159,7 +159,7 @@ const products = [
     price: 18,
     image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=600",
     categoryId: 4,
-    featured: false,
+    featured: true,
   },
   {
     id: 19,
