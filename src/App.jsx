@@ -12,6 +12,7 @@ function App() {
   return (
     <BrowserRouter>
       <Navbar />
+      <h1 type="hidden" id="site-title" />
 
       <main>
         <Routes>

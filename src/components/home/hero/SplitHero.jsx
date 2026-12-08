@@ -3,6 +3,8 @@ import { useRef } from "react";
 import { useLanguage } from "../../../localization/LanguageContext";
 import snackConfig from "../../../config/snack.config";
 import { gsap, useGSAP } from "../../../animations/gsap";
+import { Link } from "react-router-dom";
+
 
 function SplitHero() {
   const { t, direction } = useLanguage();
@@ -77,8 +79,8 @@ function SplitHero() {
           <div className="hero-animate mt-9 flex flex-wrap items-center gap-4">
 
             {/* Primary Button */}
-            <a
-              href="#menu"
+            <Link
+              to="/menu"
               className="group inline-flex items-center gap-3 rounded-full bg-[var(--color-primary)] px-8 py-4 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(210,86,45,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-secondary)]"
             >
               {t("home.heroPrimaryButton")}
@@ -86,7 +88,7 @@ function SplitHero() {
               <span className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
                 →
               </span>
-            </a>
+            </Link>
 
             {/* Secondary Button */}
             <a
@@ -98,7 +100,7 @@ function SplitHero() {
               </span>
 
               {t("home.heroSecondaryButton")}
-            </a>
+            </a> 
           </div>
 
           {/* Decorative detail */}

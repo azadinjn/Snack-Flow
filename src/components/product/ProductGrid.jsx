@@ -1,17 +1,22 @@
-
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../localization/LanguageContext";
 
-function ProductGrid({ products }) {
+function ProductGrid({ products, variant = "default" }) {
   const { t, direction } = useLanguage();
+
+  const isCompact = variant === "compact";
 
   if (!products?.length) return null;
 
   return (
     <div
-      dir={direction}
-      className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-    >
+  className={`grid ${
+    isCompact
+      ? "grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+  } gap-4`}
+>
+    
       {products.map((product) => (
         <article
           key={product.id}
@@ -28,31 +33,59 @@ function ProductGrid({ products }) {
                 src={product.image}
                 alt={product.name}
                 loading="lazy"
-                className="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-44"
+                className={`w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                  isCompact ? "h-32 sm:h-60" : "h-40 sm:h-44"
+                }`}
               />
             </div>
 
             {/* Product Information */}
-            <div className="p-4">
-              <h3 className="line-clamp-1 font-[var(--font-heading)] text-lg font-bold text-[var(--color-text)]">
+            <div className={isCompact ? "px-3 py-3" : "p-4"}>
+              <h3
+                className={`line-clamp-1 font-[var(--font-heading)] font-bold text-[var(--color-text)] ${
+                  isCompact ? "text-base" : "text-lg"
+                }`}
+              >
                 {product.name}
               </h3>
 
-              <p className="mt-1.5 line-clamp-2 min-h-10 text-sm leading-5 text-[var(--color-muted)]">
+              <p
+                className={`mt-1.5 line-clamp-2 text-[var(--color-muted)] ${
+                  isCompact
+                    ? "min-h-9 text-xs leading-4"
+                    : "min-h-10 text-sm leading-5"
+                }`}
+              >
                 {product.description}
               </p>
             </div>
           </Link>
 
           {/* Product Price and Details */}
-          <div className="flex items-center justify-between gap-2 px-4 pb-4">
-            <p className="text-base font-bold text-[var(--color-primary)]">
+          <div
+            className={`flex items-center justify-between gap-1 ${
+              isCompact
+                ? "px-2 pb-3 min-[450px]:gap-2 min-[450px]:px-3"
+                : "px-3 pb-3 min-[450px]:gap-2 min-[450px]:px-4 min-[450px]:pb-4"
+            }`}
+          >
+            <p
+              className={`min-w-0 font-bold text-[var(--color-primary)] ${
+                isCompact
+                  ? "text-xs min-[450px]:text-sm"
+                  : "text-xs min-[450px]:text-base"
+              }`}
+            >
               {product.price} {t("common.currency")}
             </p>
 
             <Link
               to={`/menu/${product.id}`}
-              className="rounded-full bg-[var(--color-primary)] px-4 py-2 text-xs font-semibold text-white transition-colors duration-300 hover:bg-[var(--color-secondary)] sm:text-sm"
+              className={`shrink-0 rounded-full bg-[var(--color-primary)] text-center font-semibold text-white transition-colors duration-300 hover:bg-[var(--color-secondary)] ${
+                isCompact
+                  ? "px-2 py-1.5 text-[10px] min-[450px]:px-3 min-[450px]:py-2 min-[450px]:text-xs"
+                  : "px-2 py-1.5 text-[10px] min-[450px]:px-4 min-[450px]:py-2 min-[450px]:text-xs sm:text-sm"
+              }`}
             >
               {t("common.viewDetails")}
             </Link>

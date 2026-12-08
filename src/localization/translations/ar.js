@@ -44,6 +44,35 @@ const ar = {
     viewAllProducts: "اكتشف القائمة كاملة",
   },
 
+  menu: {
+    title: "قائمتنا",
+    subtitle: "اكتشف مجموعتنا المتنوعة من الأطباق اللذيذة.",
+    productsCount: "منتج متوفر",
+    searchPlaceholder: "ابحث عن منتج...",
+    noResults: "لم يتم العثور على أي منتج.",
+    filterByCategory: "تصفية حسب الفئة",
+    filterByPrice: "التصفية حسب السعر",
+    minimumPrice: "أقل سعر",
+    maximumPrice: "أقصى سعر",
+    priceCurrency: "السعر بالدرهم المغربي",
+    sortBy: "ترتيب حسب",
+    sortDefault: "الترتيب الافتراضي",
+    priceLowToHigh: "السعر: من الأقل إلى الأعلى",
+    priceHighToLow: "السعر: من الأعلى إلى الأقل",
+    nameAToZ: "الاسم: من أ إلى ي",
+    filters: "الفلاتر",
+    loadMore: "عرض المزيد",
+  },
+
+  productDetails: {
+    backToMenu: "العودة إلى القائمة",
+    price: "الثمن",
+    discoverMore: "اكتشف المزيد",
+    relatedProducts: "قد يعجبك أيضاً",
+    notFound: "المنتج غير موجود",
+    notFoundDescription: "هذا المنتج غير موجود أو لم يعد متاحاً.",
+  },
+
   cart: {
     title: "سلة المشتريات",
     empty: "سلتك فارغة.",
