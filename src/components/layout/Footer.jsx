@@ -196,7 +196,7 @@ function Footer() {
 
       {/* Back To Top */}
       <a
-        href="#home"
+        href="#site-title"
         aria-label={t("footer.backToTop")}
         className="fixed bottom-5 right-5 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-secondary)]"
       >

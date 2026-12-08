@@ -84,8 +84,8 @@ function FullImageHero() {
 
           {/* Actions */}
           <div className="hero-animate mt-10 flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="#menu"
+            <Link
+              to="/menu"
               className="group inline-flex items-center gap-3 rounded-full bg-[var(--color-primary)] px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--color-secondary)]"
             >
               {t("home.heroPrimaryButton")}
@@ -93,7 +93,7 @@ function FullImageHero() {
               <span className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
                 →
               </span>
-            </a>
+            </Link>
 
             <a
               href="#categories"

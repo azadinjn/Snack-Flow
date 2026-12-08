@@ -22,7 +22,7 @@ const fr = {
     address: "Adresse",
     email: "Email",
     phone: "Téléphone",
-    
+    viewDetails: "Voir les détails",
   },
 
   home: {
@@ -46,6 +46,35 @@ const fr = {
     viewAllProducts: "Voir tout le menu",
   },
 
+  menu: {
+    title: "Notre Menu",
+    subtitle: "Découvrez notre sélection de délicieux plats.",
+    productsCount: "produits disponibles",
+    searchPlaceholder: "Rechercher un produit...",
+    noResults: "Aucun produit trouvé.",
+    filterByCategory: "Filtrer par catégorie",
+    filterByPrice: "Filtrer par prix",
+    minimumPrice: "Prix minimum",
+    maximumPrice: "Prix maximum",
+    priceCurrency: "Prix en MAD (DH)",
+    sortBy: "Trier par",
+    sortDefault: "Par défaut",
+    priceLowToHigh: "Prix : croissant",
+    priceHighToLow: "Prix : décroissant",
+    nameAToZ: "Nom : A à Z",
+    filters: "Filtres",
+    loadMore: "Voir plus",
+  },
+
+  productDetails: {
+    backToMenu: "Retour au menu",
+    price: "Prix",
+    discoverMore: "À découvrir",
+    relatedProducts: "Vous aimerez aussi",
+    notFound: "Produit introuvable",
+    notFoundDescription: "Ce produit n'existe pas ou n'est plus disponible.",
+  },
+
   cart: {
     title: "Votre panier",
     empty: "Votre panier est vide.",
@@ -65,10 +94,10 @@ const fr = {
   },
 
   footer: {
-  quickLinks: "Liens rapides",
-  rightsReserved: "Tous droits réservés.",
-  backToTop: "Retour en haut",
-},
+    quickLinks: "Liens rapides",
+    rightsReserved: "Tous droits réservés.",
+    backToTop: "Retour en haut",
+  },
 };
 
 export default fr;
