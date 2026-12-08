@@ -1,6 +1,9 @@
 import { Funnel, FunnelX, ListSortDescending, Search } from "lucide-react";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { gsap, useGSAP } from "../animations/gsap";
+import { ScrollTrigger } from "../animations/gsap";
+
 import snackConfig from "../config/snack.config";
 import frenchProducts from "../data/products/fr";
 import arabicProducts from "../data/products/ar";
@@ -11,6 +14,12 @@ import arabicCategories from "../data/categories/ar";
 
 function Menu() {
   const { t, direction, language } = useLanguage();
+  const headerRef = useRef(null);
+  const searchRef = useRef(null);
+  const filtersButtonRef = useRef(null);
+  const filtersRef = useRef(null);
+  const sortingRef = useRef(null);
+  const productsRef = useRef(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [minPrice, setMinPrice] = useState("");
@@ -69,6 +78,161 @@ function Menu() {
   const visibleProducts = sortedProducts.slice(0, visibleCount);
 
   const hasMoreProducts = visibleCount < sortedProducts.length;
+  useGSAP(
+    () => {
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      if (prefersReducedMotion) return;
+
+      const cards = gsap.utils.toArray(".product-card", productsRef.current);
+
+      gsap.from(cards, {
+        y: 35,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "power3.out",
+        delay: 0.2,
+        clearProps: "transform,opacity",
+      });
+    },
+    {
+      scope: productsRef,
+    },
+  );
+
+  useGSAP(
+    () => {
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      if (prefersReducedMotion) return;
+
+      gsap.from("[data-menu-header-item]", {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "back.out",
+      });
+    },
+    { scope: headerRef },
+  );
+  useGSAP(
+    () => {
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      if (prefersReducedMotion) return;
+
+      gsap.from([searchRef.current, sortingRef.current], {
+        y: 5,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.12,
+        ease: "power3.out",
+        delay: 0.25,
+      });
+    },
+    { scope: searchRef },
+  );
+
+  useGSAP(
+    () => {
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+
+      if (prefersReducedMotion || !isDesktop) return;
+
+      gsap.fromTo(
+        filtersRef.current,
+        {
+          autoAlpha: 0,
+          y: 30,
+        },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 1,
+          ease: "power3.out",
+          clearProps: "opacity,visibility,transform",
+        },
+      );
+    },
+    { scope: filtersRef },
+  );
+
+  useGSAP(
+    () => {
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+
+      if (prefersReducedMotion || isDesktop || !showFilters) return;
+
+      gsap.fromTo(
+        filtersRef.current,
+        {
+          autoAlpha: 0,
+          y: 15,
+        },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.4,
+          ease: "power3.out",
+          clearProps: "opacity,visibility,transform",
+        },
+      );
+    },
+    {
+      dependencies: [showFilters],
+      scope: filtersRef,
+      revertOnUpdate: true,
+    },
+  );
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(max-width: 767px)", () => {
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        if (prefersReducedMotion) return;
+
+        gsap.fromTo(
+          filtersButtonRef.current,
+          {
+            y: 20,
+            autoAlpha: 0,
+          },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.5,
+            delay: 0.3,
+            ease: "power3.out",
+            clearProps: "opacity,visibility,transform",
+          },
+        );
+      });
+
+      return () => mm.revert();
+    },
+    { scope: filtersButtonRef },
+  );
 
   useEffect(() => {
     setVisibleCount(8);
@@ -81,22 +245,29 @@ function Menu() {
     >
       <div className="mx-auto max-w-7xl">
         {/* Menu Header */}
-        <div className="mb-10 text-center">
-          <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)]">
+        <div ref={headerRef} className="mb-10 text-center">
+          <span
+            data-menu-header-item
+            className="mb-3 inline-block text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)]"
+          >
             {snackConfig.identity.name}
           </span>
-
-          <h1 className="font-[var(--font-heading)] text-4xl font-bold text-[var(--color-text)] md:text-5xl">
+          <h1
+            data-menu-header-item
+            className="font-[var(--font-heading)] text-4xl font-bold text-[var(--color-text)] md:text-5xl"
+          >
             {t("menu.title")}
           </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-[var(--color-muted)]">
+          <p
+            data-menu-header-item
+            className="mx-auto mt-4 max-w-2xl text-[var(--color-muted)]"
+          >
             {t("menu.subtitle")}
           </p>
         </div>
 
         {/* Search */}
-        <div className="mb-5 flex w-full items-center gap-3 ">
+        <div ref={searchRef} className="mb-5 flex w-full items-center gap-3 ">
           <input
             type="search"
             value={searchQuery}
@@ -118,6 +289,7 @@ function Menu() {
 
         {/* Mobile Filters Button */}
         <button
+          ref={filtersButtonRef}
           type="button"
           onClick={() => setShowFilters((current) => !current)}
           aria-expanded={showFilters}
@@ -133,6 +305,7 @@ function Menu() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[260px_minmax(0,1fr)]">
           {/* Filters Sidebar */}
           <aside
+            ref={filtersRef}
             className={`${
               showFilters ? "block" : "hidden"
             } rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 md:sticky md:top-28 md:block md:self-start`}
@@ -227,7 +400,10 @@ function Menu() {
           {/* Products Area */}
           <div className="min-w-0">
             {/* Sorting + Products Count */}
-            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div
+              ref={sortingRef}
+              className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+            >
               <div className="w-full sm:max-w-64">
                 <label
                   htmlFor="sort-products"
@@ -259,8 +435,9 @@ function Menu() {
             {/* Products */}
             {sortedProducts.length > 0 ? (
               <>
+               <div ref={productsRef}>
                 <ProductGrid products={visibleProducts} variant="compact" />
-
+              </div>
                 {hasMoreProducts && (
                   <div className="mt-10 flex justify-center">
                     <button

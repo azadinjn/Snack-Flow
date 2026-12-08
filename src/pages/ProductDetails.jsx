@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { gsap, useGSAP } from "../animations/gsap";
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
@@ -13,7 +15,8 @@ import ProductGrid from "../components/product/ProductGrid";
 function ProductDetails() {
   const { id } = useParams();
   const { language, direction, t } = useLanguage();
-
+  const imageRef = useRef(null);
+  const detailsRef = useRef(null);
   // Select data according to the current language
   const products = language === "ar" ? arabicProducts : frenchProducts;
   const categories = language === "ar" ? arabicCategories : frenchCategories;
@@ -54,18 +57,45 @@ function ProductDetails() {
   }
 
   // Find product category
-  const category = categories.find(
-    (item) => item.id === product.categoryId,
-  );
+  const category = categories.find((item) => item.id === product.categoryId);
 
   // Find other products from the same category
   const relatedProducts = products
     .filter(
       (item) =>
-        item.categoryId === product.categoryId &&
-        item.id !== product.id,
+        item.categoryId === product.categoryId && item.id !== product.id,
     )
     .slice(0, 4);
+
+    useGSAP(
+  () => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (prefersReducedMotion) return;
+
+    const imageDirection = direction === "rtl" ? -35 : 35;
+
+    gsap.from(imageRef.current, {
+      x: imageDirection,
+      opacity: 0,
+      duration: 0.9,
+      ease: "power3.out",
+    });
+
+    gsap.from("[data-product-detail-item]", {
+      y: 25,
+      opacity: 0,
+      duration: 0.7,
+      stagger: 0.15,
+      delay: 0.1,
+      ease: "power3.out",
+      clearProps: "transform,opacity",
+    });
+  },
+  { dependencies: [id], revertOnUpdate: true },
+);
 
   return (
     <section
@@ -89,7 +119,10 @@ function ProductDetails() {
         {/* Product Information */}
         <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-14">
           {/* Product Image */}
-          <div className="overflow-hidden rounded-3xl bg-[var(--color-surface)]">
+          <div
+  ref={imageRef}
+  className="overflow-hidden rounded-3xl bg-[var(--color-surface)]"
+>
             <img
               src={product.image}
               alt={product.name}
@@ -98,26 +131,29 @@ function ProductDetails() {
           </div>
 
           {/* Product Details */}
-          <div className="flex flex-col items-start">
+          <div
+  ref={detailsRef}
+  className="flex flex-col items-start"
+>
             {category && (
-              <span className="rounded-full bg-[var(--color-primary)]/10 px-4 py-2 text-xs font-bold text-[var(--color-primary)]">
+              <span data-product-detail-item className="rounded-full bg-[var(--color-primary)]/10 px-4 py-2 text-xs font-bold text-[var(--color-primary)]">
                 {category.name}
               </span>
             )}
 
-            <h1 className="mt-5 font-[var(--font-heading)] text-3xl font-bold leading-tight text-[var(--color-text)] sm:text-4xl lg:text-5xl">
+            <h1 data-product-detail-item className="mt-5 font-[var(--font-heading)] text-3xl font-bold leading-tight text-[var(--color-text)] sm:text-4xl lg:text-5xl">
               {product.name}
             </h1>
 
-            <p className="mt-6 text-base leading-8 text-[var(--color-muted)]">
+            <p data-product-detail-item className="mt-6 text-base leading-8 text-[var(--color-muted)]">
               {product.description}
             </p>
 
             <div className="mt-8 h-px w-full bg-[var(--color-border)]" />
 
             {/* Price */}
-            <div className="mt-6 flex items-center gap-2">
-              <span className="text-sm font-medium text-[var(--color-muted)]">
+            <div data-product-detail-item className="mt-6 flex items-center gap-2">
+              <span  className="text-sm font-medium text-[var(--color-muted)]">
                 {t("productDetails.price")}
               </span>
 
@@ -127,18 +163,19 @@ function ProductDetails() {
             </div>
 
             {/* Back to Menu CTA */}
+            <div data-product-detail-item className="mt-6">
             <Link
               to="/menu"
               className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--color-primary)] px-8 py-4 text-sm font-bold text-white transition duration-300 hover:bg-[var(--color-secondary)] sm:w-auto"
             >
               {t("productDetails.backToMenu")}
-            </Link>
+            </Link></div>
           </div>
         </div>
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <div className="mt-24">
+          <div data-product-detail-item className="mt-24">
             <div className="mb-8">
               <span className="text-sm font-semibold uppercase tracking-widest text-[var(--color-primary)]">
                 {t("productDetails.discoverMore")}
@@ -149,10 +186,7 @@ function ProductDetails() {
               </h2>
             </div>
 
-            <ProductGrid
-              products={relatedProducts}
-              variant="default"
-            />
+            <ProductGrid products={relatedProducts} variant="default" />
           </div>
         )}
       </div>
