@@ -73,6 +73,11 @@ const fr = {
     relatedProducts: "Vous aimerez aussi",
     notFound: "Produit introuvable",
     notFoundDescription: "Ce produit n'existe pas ou n'est plus disponible.",
+    quantity: "Quantité",
+    totalPrice: "Total",
+    included: "Inclus",
+    requiredOption: "Veuillez choisir une option.",
+    tooManyOptions: "Vous avez atteint le nombre maximum de choix.",
   },
 
   cart: {

@@ -71,6 +71,11 @@ const ar = {
     relatedProducts: "قد يعجبك أيضاً",
     notFound: "المنتج غير موجود",
     notFoundDescription: "هذا المنتج غير موجود أو لم يعد متاحاً.",
+    quantity: "الكمية",
+    totalPrice: "المجموع",
+    included: "مضمن",
+    requiredOption: "المرجو اختيار أحد الخيارات.",
+    tooManyOptions: "لقد وصلت إلى الحد الأقصى للاختيارات.",
   },
 
   cart: {
