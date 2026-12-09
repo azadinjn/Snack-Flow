@@ -2,7 +2,6 @@ import { Funnel, FunnelX, ListSortDescending, Search } from "lucide-react";
 
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "../animations/gsap";
-import { ScrollTrigger } from "../animations/gsap";
 
 import snackConfig from "../config/snack.config";
 import frenchProducts from "../data/products/fr";
@@ -78,6 +77,8 @@ function Menu() {
   const visibleProducts = sortedProducts.slice(0, visibleCount);
 
   const hasMoreProducts = visibleCount < sortedProducts.length;
+
+  //---------------------------------------------------------------------------------------------------- 
   useGSAP(
     () => {
       const prefersReducedMotion = window.matchMedia(
@@ -233,11 +234,13 @@ function Menu() {
     },
     { scope: filtersButtonRef },
   );
+//---------------------------------------------------------------------------------------------------- 
 
   useEffect(() => {
     setVisibleCount(8);
   }, [searchQuery, selectedCategories, minPrice, maxPrice, sortBy, language]);
 
+  //---------------------------------------------------------------------------------------------------- 
   return (
     <section
       dir={direction}
