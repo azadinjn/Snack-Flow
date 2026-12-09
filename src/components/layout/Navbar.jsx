@@ -1,6 +1,9 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 
+import { ShoppingCart } from "lucide-react";
+import { useCart } from "../../context/CartContext";
+
 import { useLanguage } from "../../localization/LanguageContext";
 import LanguageSwitcher from "../common/LanguageSwitcher";
 import snackConfig from "../../config/snack.config";
@@ -9,7 +12,7 @@ import { gsap, useGSAP } from "../../animations/gsap";
 
 function Navbar() {
   const { t, direction } = useLanguage();
-
+  const { cartCount } = useCart();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navbarRef = useRef(null);
 
@@ -76,7 +79,7 @@ function Navbar() {
             />
           ) : (
             <span className="font-[var(--font-logo)] text-3xl font-bold tracking-tight text-[var(--color-primary)]">
-              {snackConfig.identity.name}
+              {/* {snackConfig.identity.name} */}logo
             </span>
           )}
         </Link>
@@ -109,6 +112,23 @@ function Navbar() {
           {/* Language Switcher - No GSAP animation */}
           <LanguageSwitcher />
 
+          {/* Shopping Cart */}
+          <Link
+            to="/cart"
+            onClick={closeMenu}
+            aria-label={t("common.cart")}
+            title={t("common.cart")}
+            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E9E7E2] bg-white text-[#291A12] transition-colors hover:bg-[#F4F3F0] hover:text-[var(--color-primary)]"
+          >
+            <ShoppingCart size={20} strokeWidth={1.8} />
+
+            {cartCount > 0 && (
+              <span className="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D2562D] px-1 text-[10px] font-bold text-white">
+                {cartCount > 99 ? "99+" : cartCount}
+              </span>
+            )}
+          </Link>
+
           {/* Order Button */}
           <Link
             to="/menu"
@@ -135,26 +155,26 @@ function Navbar() {
         {isMenuOpen && (
           <div className="absolute inset-x-0 top-full flex flex-col gap-1 border-t border-[#E9E7E2] bg-[#F4F3F0] px-5 py-5 shadow-lg lg:hidden">
             {links.map((link) =>
-            link.type === "page" ? (
-              <Link
-                key={link.href}
-                to={link.href}
-                onClick={closeMenu}
-                 className="rounded-xl px-4 py-3 text-sm font-medium text-[#746B58] transition-colors hover:bg-white hover:text-[var(--color-primary)]"
-              >
-                {link.label}
-              </Link>
-            ) : (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={closeMenu}
-                 className="rounded-xl px-4 py-3 text-sm font-medium text-[#746B58] transition-colors hover:bg-white hover:text-[var(--color-primary)]"
-              >
-                {link.label}
-              </a>
-            ),
-          )}
+              link.type === "page" ? (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  onClick={closeMenu}
+                  className="rounded-xl px-4 py-3 text-sm font-medium text-[#746B58] transition-colors hover:bg-white hover:text-[var(--color-primary)]"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={closeMenu}
+                  className="rounded-xl px-4 py-3 text-sm font-medium text-[#746B58] transition-colors hover:bg-white hover:text-[var(--color-primary)]"
+                >
+                  {link.label}
+                </a>
+              ),
+            )}
 
             <Link
               to="/menu"
