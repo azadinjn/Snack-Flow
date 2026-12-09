@@ -23,6 +23,7 @@ const ar = {
     email: "البريد الإلكتروني",
     phone: "رقم الهاتف",
     viewDetails: "عرض التفاصيل",
+    cart: "السلة",
   },
 
   home: {
@@ -76,6 +77,8 @@ const ar = {
     included: "مضمن",
     requiredOption: "المرجو اختيار أحد الخيارات.",
     tooManyOptions: "لقد وصلت إلى الحد الأقصى للاختيارات.",
+    addToCart: "أضف إلى السلة",
+    addedToCart: "تمت إضافة المنتج إلى السلة بنجاح",
   },
 
   cart: {
@@ -83,6 +86,20 @@ const ar = {
     empty: "سلتك فارغة.",
     total: "المجموع",
     checkout: "إتمام الطلب",
+    itemsCount: "منتجات",
+    emptyTitle: "سلتك فارغة",
+    emptyDescription: "اكتشف قائمتنا واختر أطباقك المفضلة.",
+    continueShopping: "تصفح القائمة",
+    basePrice: "الثمن الأصلي",
+    unit: "للوحدة",
+    decreaseQuantity: "تقليل الكمية",
+    increaseQuantity: "زيادة الكمية",
+    removeItem: "حذف المنتج",
+    summary: "ملخص الطلب",
+    subtotal: "المجموع الفرعي",
+    total: "المجموع الإجمالي",
+    checkout: "إتمام الطلب",
+    clearCart: "إفراغ السلة",
   },
 
   checkout: {

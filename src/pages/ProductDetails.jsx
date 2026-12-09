@@ -1,7 +1,6 @@
-
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "../animations/gsap";
-
+import { useCart } from "../context/CartContext";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
@@ -38,7 +37,7 @@ function getInitialSelections(product) {
 function ProductDetails() {
   const { id } = useParams();
   const { language, direction, t } = useLanguage();
-
+  const { addToCart } = useCart();
   const imageRef = useRef(null);
   const detailsRef = useRef(null);
 
@@ -46,7 +45,7 @@ function ProductDetails() {
   const categories = language === "ar" ? arabicCategories : frenchCategories;
 
   const product = products.find((item) => item.id === Number(id));
-
+  const [cartMessage, setCartMessage] = useState("");
   const [selectedOptions, setSelectedOptions] = useState(() =>
     getInitialSelections(product),
   );
@@ -57,6 +56,7 @@ function ProductDetails() {
   useEffect(() => {
     setSelectedOptions(getInitialSelections(product));
     setQuantity(1);
+    setCartMessage("");
   }, [id, language]);
 
   // Keep the existing product entrance animations.
@@ -80,9 +80,9 @@ function ProductDetails() {
       gsap.from("[data-product-detail-item]", {
         y: 25,
         opacity: 0,
-        duration: 0.7,
-        stagger: 0.15,
-        delay: 0.1,
+        duration: 0.6,
+        stagger: 0.1,
+        delay: 0.05,
         ease: "power3.out",
         clearProps: "transform,opacity",
       });
@@ -172,6 +172,17 @@ function ProductDetails() {
       };
     });
   };
+  // ----------------------------------
+
+  
+function handleAddToCart() {
+  const success = addToCart(product, selectedOptions, quantity);
+
+  if (success) {
+    setCartMessage(t("productDetails.addedToCart"));
+  }
+}
+
 
   return (
     <section
@@ -300,10 +311,7 @@ function ProductDetails() {
                                       event.target.checked,
                                     );
                                   } else {
-                                    handleSingleChange(
-                                      group.id,
-                                      option.id,
-                                    );
+                                    handleSingleChange(group.id, option.id);
                                   }
                                 }}
                                 className="h-4 w-4 accent-[var(--color-primary)]"
@@ -349,10 +357,7 @@ function ProductDetails() {
                 {t("productDetails.quantity")}
               </span>
 
-              <QuantitySelector
-                quantity={quantity}
-                onChange={setQuantity}
-              />
+              <QuantitySelector quantity={quantity} onChange={setQuantity} />
             </div>
 
             {/* Total Price */}
@@ -373,6 +378,27 @@ function ProductDetails() {
               {quantity > 1 && (
                 <p className="mt-2 text-xs text-[var(--color-muted)]">
                   {unitPrice} {t("common.currency")} × {quantity}
+                </p>
+              )}
+            </div>
+
+              {/* add to cart */}
+            <div data-product-detail-item className="mt-6 space-y-3">
+              <button
+                type="button"
+                onClick={handleAddToCart}
+                disabled={!validation.isValid}
+                className="w-full rounded-full bg-[#D2562D] px-6 py-4 font-semibold text-white transition hover:bg-[#A84524] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {t("productDetails.addToCart")}
+              </button>
+
+              {cartMessage && (
+                <p
+                  role="status"
+                  className="text-center text-sm font-medium text-green-700"
+                >
+                  {cartMessage}
                 </p>
               )}
             </div>

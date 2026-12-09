@@ -23,6 +23,7 @@ const fr = {
     email: "Email",
     phone: "Téléphone",
     viewDetails: "Voir les détails",
+    cart: "Panier",
   },
 
   home: {
@@ -78,6 +79,8 @@ const fr = {
     included: "Inclus",
     requiredOption: "Veuillez choisir une option.",
     tooManyOptions: "Vous avez atteint le nombre maximum de choix.",
+    addToCart: "Ajouter au panier",
+    addedToCart: "Produit ajouté au panier avec succès",
   },
 
   cart: {
@@ -85,6 +88,20 @@ const fr = {
     empty: "Votre panier est vide.",
     total: "Total",
     checkout: "Commander",
+    itemsCount: "articles",
+    emptyTitle: "Votre panier est vide",
+    emptyDescription: "Découvrez notre menu et choisissez vos plats préférés.",
+    continueShopping: "Voir le menu",
+    basePrice: "Prix de base",
+    unit: "unité",
+    decreaseQuantity: "Diminuer la quantité",
+    increaseQuantity: "Augmenter la quantité",
+    removeItem: "Supprimer le produit",
+    summary: "Résumé de la commande",
+    subtotal: "Sous-total",
+    total: "Total",
+    checkout: "Passer la commande",
+    clearCart: "Vider le panier",
   },
 
   checkout: {
