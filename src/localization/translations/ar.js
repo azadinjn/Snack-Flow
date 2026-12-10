@@ -24,6 +24,7 @@ const ar = {
     phone: "رقم الهاتف",
     viewDetails: "عرض التفاصيل",
     cart: "السلة",
+    checkout: "إتمام الطلب",
   },
 
   home: {
@@ -104,14 +105,34 @@ const ar = {
 
   checkout: {
     title: "إتمام طلبك",
+    description: "بعض المعلومات قبل تأكيد طلبك.",
+    deliveryMethod: "طريقة استلام الطلب",
+    customerInfo: "المعلومات الشخصية",
+    summary: "ملخص الطلب",
+    delivery: "التوصيل إلى المنزل",
+    takeaway: "الاستلام من المحل",
+    noDeliveryFee: "بدون رسوم توصيل",
+    noMethodsAvailable: "لا توجد طريقة استلام متاحة.",
     name: "الاسم الكامل",
+    namePlaceholder: "أدخل اسمك الكامل",
     phone: "رقم الهاتف",
+    phonePlaceholder: "مثال: 0612345678",
     address: "عنوان التوصيل",
-    delivery: "التوصيل",
-    takeaway: "أخذ الطلب من المحل",
-    notes: "ملاحظات إضافية",
-    confirm: "تأكيد الطلب عبر واتساب",
+    addressPlaceholder: "أدخل عنوانك بالتفصيل",
+    notes: "ملاحظات إضافية (اختياري)",
+    notesPlaceholder: "مثال: بالقرب من الصيدلية...",
+    requiredField: "هذا الحقل إجباري.",
+    invalidPhone: "المرجو إدخال رقم هاتف مغربي صحيح.",
+    validateInformation: "التحقق من المعلومات",
+    validationSuccess: "جميع المعلومات صحيحة.",
+    subtotal: "المجموع الفرعي",
+    deliveryFee: "رسوم التوصيل",
+    total: "المجموع النهائي",
+    minimumOrderMessage:
+      "لم تصل بعد إلى الحد الأدنى للطلب من أجل التوصيل. المبلغ المتبقي:",
+    backToCart: "العودة إلى السلة",
   },
+
   footer: {
     quickLinks: "روابط سريعة",
     rightsReserved: "جميع الحقوق محفوظة.",

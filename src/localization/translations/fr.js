@@ -24,6 +24,7 @@ const fr = {
     phone: "Téléphone",
     viewDetails: "Voir les détails",
     cart: "Panier",
+    checkout: "Commande",
   },
 
   home: {
@@ -106,13 +107,32 @@ const fr = {
 
   checkout: {
     title: "Finaliser votre commande",
-    name: "Votre nom",
-    phone: "Numéro de téléphone",
-    address: "Adresse de livraison",
-    delivery: "Livraison",
+    description: "Quelques informations avant de confirmer votre commande.",
+    deliveryMethod: "Mode de réception",
+    customerInfo: "Informations personnelles",
+    summary: "Résumé de la commande",
+    delivery: "Livraison à domicile",
     takeaway: "À emporter",
-    notes: "Notes supplémentaires",
-    confirm: "Commander via WhatsApp",
+    noDeliveryFee: "Sans frais de livraison",
+    noMethodsAvailable: "Aucun mode de réception disponible.",
+    name: "Nom complet",
+    namePlaceholder: "Entrez votre nom complet",
+    phone: "Numéro de téléphone",
+    phonePlaceholder: "Ex. : 0612345678",
+    address: "Adresse de livraison",
+    addressPlaceholder: "Entrez votre adresse complète",
+    notes: "Instructions supplémentaires (facultatif)",
+    notesPlaceholder: "Ex. : près de la pharmacie...",
+    requiredField: "Ce champ est obligatoire.",
+    invalidPhone: "Veuillez saisir un numéro de téléphone marocain valide.",
+    validateInformation: "Vérifier les informations",
+    validationSuccess: "Toutes les informations sont valides.",
+    subtotal: "Sous-total",
+    deliveryFee: "Frais de livraison",
+    total: "Total",
+    minimumOrderMessage:
+      "Le montant minimum pour la livraison n'est pas atteint. Il vous reste à ajouter :",
+    backToCart: "Retour au panier",
   },
 
   footer: {

@@ -5,6 +5,8 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "../animations/gsap";
 import { Plus, Minus, Trash2 } from "lucide-react";
 
+
+
 function Cart() {
   const { t, direction } = useLanguage();
   const {
@@ -283,13 +285,14 @@ function Cart() {
                 </div>
               </div>
 
+              <Link to="/checkout">
               <button
-                type="button"
-                disabled
-                className="mt-7 w-full cursor-not-allowed rounded-full bg-[var(--color-primary)] px-6 py-4 text-sm font-semibold text-white opacity-60"
+              type="button"
+              className="mt-7 w-full  rounded-full bg-[var(--color-primary)] px-6 py-4 text-sm font-semibold text-white"
               >
                 {t("cart.checkout")}
-              </button>
+                </button>
+              </Link>
 
               <button
                 type="button"
