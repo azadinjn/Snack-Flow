@@ -1,13 +1,16 @@
 import { Link } from "react-router-dom";
 import { useState, useRef } from "react";
 import { Truck, ShoppingBag, ArrowLeft, ArrowRight } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import snackConfig from "../config/snack.config";
 import { useLanguage } from "../localization/LanguageContext";
 import { useCart } from "../context/CartContext";
 import { useGSAP, gsap } from "../animations/gsap";
 
+import { generateOrderMessage, generateWhatsAppUrl } from "../utils/whatsapp";
+
 function Checkout() {
-  const { t, direction } = useLanguage();
+  const { t, direction, language } = useLanguage();
   const { cartItems, cartCount, cartTotal } = useCart();
   const { delivery, takeaway } = snackConfig.ordering;
   // -----------------------------------------------------------------------------------------------
@@ -109,7 +112,38 @@ function Checkout() {
 
     setValidationMessage("");
   };
+  // ---------------------------------------------
 
+  const handleWhatsAppOrder = () => {
+    // Validate customer information
+    if (!validateCheckout()) return;
+
+    // Check delivery minimum order
+    if (isBelowMinimum) {
+      setValidationMessage("");
+      return;
+    }
+
+    // Generate order message
+    const message = generateOrderMessage({
+      language,
+      customerInfo,
+      orderType,
+      cartItems,
+      subtotal,
+      deliveryFee,
+      total: finalTotal,
+      notes: customerInfo.notes,
+    });
+
+    // Generate WhatsApp URL
+    const whatsappUrl = generateWhatsAppUrl(message);
+
+    // Open WhatsApp
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  };
+
+  // ---------------------------------------------
   const validateCheckout = () => {
     const newErrors = {};
 
@@ -186,7 +220,7 @@ function Checkout() {
               </>
             ) : (
               <>
-                <ArrowLeft size={18} /> 
+                <ArrowLeft size={18} />
                 {t("checkout.backToCart")}
               </>
             )}
@@ -485,6 +519,16 @@ function Checkout() {
                     </p>
                   </div>
                 )}
+
+                <button
+                  type="button"
+                  onClick={handleWhatsAppOrder}
+                  disabled={isBelowMinimum || !orderType}
+                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-4 font-bold text-white transition hover:bg-[#1DA851] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <FaWhatsapp size={20} />
+                  {t("checkout.confirmOrder")}
+                </button>
               </div>
             </aside>
           </div>

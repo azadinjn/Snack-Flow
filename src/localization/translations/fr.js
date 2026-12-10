@@ -133,6 +133,7 @@ const fr = {
     minimumOrderMessage:
       "Le montant minimum pour la livraison n'est pas atteint. Il vous reste à ajouter :",
     backToCart: "Retour au panier",
+    confirmOrder: "Commander via WhatsApp",
   },
 
   footer: {
