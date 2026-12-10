@@ -131,6 +131,7 @@ const ar = {
     minimumOrderMessage:
       "لم تصل بعد إلى الحد الأدنى للطلب من أجل التوصيل. المبلغ المتبقي:",
     backToCart: "العودة إلى السلة",
+    confirmOrder: "تأكيد الطلب عبر واتساب",
   },
 
   footer: {
