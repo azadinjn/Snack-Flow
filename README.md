@@ -30,6 +30,12 @@ The main goal is to provide a complete, modern, and responsive website that allo
 Instead of building a website from scratch for every restaurant, SnackFlow provides a reusable foundation that can be adapted to different businesses through a centralized configuration file.
 
 **BUNZA** is the demonstration brand used to showcase SnackFlow in a realistic restaurant environment.
+## Live Demo
+
+Explore the live version of **SnackFlow – BUNZA**:
+
+[**Visit Live Website →**]([https://YOUR-VERCEL-URL.vercel.app](https://bunza.vercel.app/))
+
 
 ## Project Goals
 
