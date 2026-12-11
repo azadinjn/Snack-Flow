@@ -86,17 +86,17 @@ function Footer() {
           {/* Brand */}
           <div className="footer-column">
             <Link to="/" className="inline-flex items-center">
-              {branding.logo ? (
+              {/* {branding.logo ? (
                 <img
                   src={branding.logo}
                   alt={identity.name}
                   className="h-12 w-auto object-contain"
                 />
-              ) : (
+              ) : ( */}
                 <span className="font-[var(--font-logo)] text-3xl font-bold text-[#F2A184]">
                   {identity.name}
                 </span>
-              )}
+             {/* )} */}
             </Link>
 
             <p className="mt-5 max-w-sm text-sm leading-7 text-white/65">

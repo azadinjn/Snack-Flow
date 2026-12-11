@@ -75,11 +75,11 @@ function Navbar() {
             <img
               src={snackConfig.branding.logo}
               alt={snackConfig.identity.name}
-              className="h-12 w-auto object-contain"
+              className="h-8 sm:h-9 md:h-10 w-auto max-w-full object-contain"
             />
           ) : (
             <span className="font-[var(--font-logo)] text-3xl font-bold tracking-tight text-[var(--color-primary)]">
-              {/* {snackConfig.identity.name} */}logo
+              {snackConfig.identity.name}
             </span>
           )}
         </Link>

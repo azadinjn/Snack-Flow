@@ -1,14 +1,14 @@
 const snackConfig = {
   // Basic business information
   identity: {
-    name: "SnackFlow Demo",
-    description: "Fresh food, made with love.",
-    slogan: "Taste the difference.",
+    name: "BUNZA",
+    description: "Fresh burgers, delicious sandwiches, and good vibes.",
+    slogan: "Du goût, de la bonne humeur.",
   },
 
   // Visual identity
   branding: {
-    // logo: "/images/logo.png",
+    logo: "/images/logo.png",
 
     colors: {},
 
@@ -17,7 +17,7 @@ const snackConfig = {
 
   // Languages and direction
   localization: {
-    defaultLanguage: "ar",
+    defaultLanguage: "fr",
     availableLanguages: ["fr", "ar"],
   },
 
@@ -25,7 +25,7 @@ const snackConfig = {
   contact: {
     phone: "212100000000",
     whatsapp: "212600000000",
-    email: "contact@snackflow.com",
+    email: "contact@bunza.com",
     address: "123 Main Street, City, Country",
 
     instagram: "https://www.instagram.com/your_account/",
@@ -46,9 +46,8 @@ const snackConfig = {
   },
 
   // Website layout customization
-
   layout: {
-    preset: "modern", // Options: "modern", "bold", "minimal"
+    preset: "bold",// Options: "modern", "bold", "minimal"
 
     hero: {
       variant: "split",// Options: "full-image", "split", "centered"
@@ -63,15 +62,21 @@ const snackConfig = {
     },
 
     about: {
-      variant: "split",// Options: "centered", "split"
+      variant: "centered",// Options: "centered", "split"
     },
 
     contact: {
-      variant: "split",// Options: "split", "centered"
+      variant: "centered",// Options: "split", "centered"
     },
 
     sections: {
-      order: ["hero", "categories", "featuredProducts", "about", "contact"],
+      order: [
+        "hero",
+        "categories",
+        "featuredProducts",
+        "about",
+        "contact",
+      ],
 
       visibility: {
         hero: true,

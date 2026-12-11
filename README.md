@@ -184,6 +184,7 @@ When the customer confirms an order:
 
 **Important:** SnackFlow does not automatically send WhatsApp messages. The customer must press the Send button inside WhatsApp.
 
+
 ### 7. Multilingual Support
 
 The template supports two languages:
@@ -254,65 +255,72 @@ Layouts, navigation, product grids, filters, cart, and checkout adapt to differe
 The project follows a modular structure to keep components, configuration, data, and business logic separated.
 
 ```text
+images/
+├── hero.png
+└── logo.png
+
 src/
-├── assets/
-│   ├── images/
-│   └── icons/
-│
-├── components/
-│   ├── common/
-│   ├── layout/
-│   ├── home/
-│   ├── menu/
-│   ├── product/
-│   └── cart/
-│
-├── pages/
-│   ├── Home.jsx
-│   ├── Menu.jsx
-│   ├── ProductDetails.jsx
+├── animations
+│   └── gsap.js
+├── components
+│   ├── common
+│   │   ├── LanguageSwitcher.jsx
+│   │   └── QuantitySelector.jsx
+│   ├── home
+│   │   ├── hero
+│   │   │   ├── CenteredHero.jsx
+│   │   │   ├── FullImageHero.jsx
+│   │   │   └── SplitHero.jsx
+│   │   ├── About.jsx
+│   │   ├── Categories.jsx
+│   │   ├── Contact.jsx
+│   │   ├── FeaturedProducts.jsx
+│   │   ├── Hero.jsx
+│   │   └── HomepageRenderer.jsx
+│   ├── layout
+│   │   ├── Footer.jsx
+│   │   └── Navbar.jsx
+│   ├── menu
+│   └── product
+│       ├── ProductGrid.jsx
+│       ├── ProductList.jsx
+│       └── ProductShowcase.jsx
+├── config
+│   └── snack.config.js
+├── context
+│   └── CartContext.jsx
+├── data
+│   ├── categories
+│   │   ├── ar.js
+│   │   └── fr.js
+│   └── products
+│       ├── ar.js
+│       └── fr.js
+├── localization
+│   ├── translations
+│   │   ├── ar.js
+│   │   └── fr.js
+│   ├── index.js
+│   └── LanguageContext.jsx
+├── pages
 │   ├── Cart.jsx
 │   ├── Checkout.jsx
-│   └── NotFound.jsx
-│
-├── context/
-│   └── CartContext.jsx
-│
-├── config/
-│   └── snack.config.js
-│
-├── data/
-│   ├── products/
-│   │   ├── fr.js
-│   │   └── ar.js
-│   │
-│   └── categories/
-│       ├── fr.js
-│       └── ar.js
-│
-├── hooks/
-│
-├── utils/
+│   ├── Home.jsx
+│   ├── Menu.jsx
+│   ├── NotFound.jsx
+│   └── ProductDetails.jsx
+├── themes
+│   ├── applyTheme.js
+│   └── presets.js
+├── utils
 │   ├── calculations.js
-│   ├── validation.js
-│   ├── whatsapp.js
 │   ├── customization.js
-│   └── layout.js
-│
-├── localization/
-│   ├── translations/
-│   │   ├── fr.js
-│   │   └── ar.js
-│   ├── LanguageContext.jsx
-│   └── index.js
-│
-├── animations/
-│   └── gsap.js
-│
-├── themes/
-│
+│   ├── layout.js
+│   ├── validation.js
+│   └── whatsapp.js
+├── App.css
 ├── App.jsx
-└── App.css
+└── main.jsx
 ```
 
 ---
@@ -507,12 +515,13 @@ Available layout choices:
 
 | Section | Available variants |
 |---|---|
-| Theme preset | `modern`, `bold` |
+| Theme preset | `modern`, `bold`, `minimal` |
 | Hero | `split`, `centered`, `full-image` |
-| Categories | `horizontal` |
-| Products | `grid` |
-| About | `split` |
-| Contact | `split` |
+| Categories | `horizontal`, `grid` |
+| Products | `grid`, `showcase`, `list` |
+| About | `split` , `centered`|
+| Contact | `split` , `centered`|
+
 
 The section order can be changed, and sections can be enabled or disabled through their visibility settings.
 
