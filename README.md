@@ -184,6 +184,7 @@ When the customer confirms an order:
 
 **Important:** SnackFlow does not automatically send WhatsApp messages. The customer must press the Send button inside WhatsApp.
 
+
 ### 7. Multilingual Support
 
 The template supports two languages:
@@ -254,7 +255,6 @@ Layouts, navigation, product grids, filters, cart, and checkout adapt to differe
 The project follows a modular structure to keep components, configuration, data, and business logic separated.
 
 ```text
-
 images/
 ├── hero.png
 └── logo.png
@@ -321,8 +321,6 @@ src/
 ├── App.css
 ├── App.jsx
 └── main.jsx
-
-
 ```
 
 ---
@@ -523,6 +521,7 @@ Available layout choices:
 | Products | `grid`, `showcase`, `list` |
 | About | `split` , `centered`|
 | Contact | `split` , `centered`|
+
 
 The section order can be changed, and sections can be enabled or disabled through their visibility settings.
 
