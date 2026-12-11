@@ -77,7 +77,7 @@ Instead of building a website from scratch for every restaurant, SnackFlow provi
 ### Checkout
 
 <p align="center">
-  <img src="docs/screenshots/checkout.png" alt="Checkout Page" width="100%" />
+  <img src="docs/checkout.png" alt="Checkout Page" width="100%" />
 </p>
 
 ---
