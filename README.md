@@ -34,7 +34,7 @@ Instead of building a website from scratch for every restaurant, SnackFlow provi
 
 Explore the live version of **SnackFlow – BUNZA**:
 
-[**Visit Live Website →**]([https://YOUR-VERCEL-URL.vercel.app](https://bunza.vercel.app/))
+[**Visit SnackFlow – BUNZA →**](https://YOUR-VERCEL-URL.vercel.app)
 
 
 ## Project Goals
