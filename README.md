@@ -53,25 +53,25 @@ Instead of building a website from scratch for every restaurant, SnackFlow provi
 ### Homepage
 
 <p align="center">
-  <img src="docs/screenshots/homepage.png" alt="SnackFlow Homepage" width="100%" />
+  <img src="docs/homepage.png" alt="SnackFlow Homepage" width="100%" />
 </p>
 
 ### Menu & Categories
 
 <p align="center">
-  <img src="docs/screenshots/menu.png" alt="Menu Page" width="100%" />
+  <img src="docs/menu.png" alt="Menu Page" width="100%" />
 </p>
 
 ### Product Details & Customization
 
 <p align="center">
-  <img src="docs/screenshots/product-details.png" alt="Product Details" width="100%" />
+  <img src="docs/product-details.png" alt="Product Details" width="100%" />
 </p>
 
 ### Shopping Cart
 
 <p align="center">
-  <img src="docs/screenshots/cart.png" alt="Shopping Cart" width="100%" />
+  <img src="docs/cart.png" alt="Shopping Cart" width="100%" />
 </p>
 
 ### Checkout
