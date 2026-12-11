@@ -117,9 +117,9 @@ function SplitHero() {
         <div className="hero-image relative mx-auto w-full max-w-[620px] lg:me-0">
 
           {/* Main Image */}
-          <div className="relative overflow-hidden rounded-[48%_48%_28px_28px]">
+          <div className="relative overflow-hidden ">
             <img
-              src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80"
+              src="/images/hero.png"
               alt="Delicious freshly prepared burger"
               className="h-[380px] w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-[480px] lg:h-[560px]"
             />

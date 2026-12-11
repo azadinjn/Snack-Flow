@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import { useLanguage } from "../../../localization/LanguageContext";
 import { gsap, useGSAP } from "../../../animations/gsap";
+import { Link } from "react-router-dom";
 
 function FullImageHero() {
   const { t, direction } = useLanguage();
@@ -46,7 +47,7 @@ function FullImageHero() {
 
         {/* Background Image */}
         <img
-          src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1800&auto=format&fit=crop&q=90"
+          src="https://www.nejlepsiveci.cz/fotky/nejlep-restaurace-v-praze-obrazek2.jpg"
           alt={t("home.heroDescription")}
           className="hero-image absolute inset-0 h-full w-full object-cover"
         />
@@ -61,7 +62,7 @@ function FullImageHero() {
           <div className="hero-animate flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-[#D2562D]" />
 
-            <span className="font-[var(--font-accent)] text-lg text-[#F2B49A]">
+            <span className="font-[var(--font-accent)] text-lg text-white">
               {t("home.heroBadge")}
             </span>
 
